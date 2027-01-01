@@ -1,0 +1,6 @@
+
+command -v fastfetch >/dev/null && fastfetch
+
+# Use native systemd power commands.
+unalias reboot poweroff 2>/dev/null || true
+unfunction systemctl 2>/dev/null || true

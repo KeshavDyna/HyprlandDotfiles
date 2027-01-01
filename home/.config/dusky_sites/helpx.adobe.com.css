@@ -1,0 +1,455 @@
+@-moz-document domain("helpx.adobe.com") {
+    /* >>> dusky:picks - managed by the Visual Picker, one rule per line */
+    #title-bar > h1.page-title { color: var(--on_surface) !important; } /* dusky key=sel%1F%23title-bar%20%3E%20h1.page-title%1Ftext | text: on_surface */
+    div.cmp-text > p > a { color: var(--primary) !important; } /* dusky key=sel%1Fdiv.cmp-text%20%3E%20p%20%3E%20a%1Ftext | text: primary */
+    div.fade-overlay { display: none !important; } /* dusky key=sel%1Fdiv.fade-overlay%1Fdisplay | hidden */
+    /* <<< dusky:picks */
+
+    /* ---- Adobe FEDS design tokens ---- */
+    :root,
+    body {
+        color-scheme: dark !important;
+
+        --feds-background-nav: var(--surface_container_low, #1b1b21) !important;
+        --feds-background-popup: var(--surface_container, #1f1f25) !important;
+        --feds-background-promo: var(--surface_container, #1f1f25) !important;
+        --feds-background-promo--dark: var(--surface, #131318) !important;
+        --feds-borderColor: var(--outline_variant, #46464f) !important;
+        --feds-borderColor-menu: var(--outline_variant, #46464f) !important;
+        --feds-borderColor-navLink: var(--on_surface, #e4e1e9) !important;
+        --feds-color-adobeBrand: var(--primary, #bec2ff) !important;
+        --feds-color-headline: var(--on_surface, #e4e1e9) !important;
+        --feds-color-hamburger: var(--on_surface, #e4e1e9) !important;
+        --feds-color-breadcrumbs--current: var(--on_surface_variant, #c7c5d0) !important;
+        --feds-color-signIn: var(--on_surface, #e4e1e9) !important;
+        --feds-background-link--hover: var(--surface_container_high, #2a292f) !important;
+        --feds-borderColor-link: var(--outline_variant, #46464f) !important;
+        --feds-color-link: var(--primary, #bec2ff) !important;
+        --feds-color-blue-link: var(--primary, #bec2ff) !important;
+        --feds-color-link--hover: var(--primary_fixed_dim, #bec2ff) !important;
+        --feds-color-link-dark: var(--on_surface, #e4e1e9) !important;
+        --feds-borderColor-link-dark: var(--outline_variant, #46464f) !important;
+        --feds-color-navLink-description: var(--on_surface_variant, #c7c5d0) !important;
+        --feds-color-link-breadcrumbs: var(--on_surface_variant, #c7c5d0) !important;
+        --feds-cta-primary-bg: var(--primary, #bec2ff) !important;
+        --feds-cta-primary-bg--hover: var(--primary_fixed_dim, #bec2ff) !important;
+        --feds-background-footer: var(--surface_container_low, #1b1b21) !important;
+        --feds-borderColor-featuredProducts: var(--outline_variant, #46464f) !important;
+        --feds-color-white-v2: var(--on_surface, #e4e1e9) !important;
+        --feds-color-black-v2: var(--surface, #131318) !important;
+        --feds-background-cloudmenu-v2: var(--surface_container_high, #2a292f) !important;
+        --feds-borderColor-link-v2: var(--outline_variant, #46464f) !important;
+        --feds-backgroundColor-tabs-v2: var(--surface_container_low, #1b1b21) !important;
+        --feds-backgroundColor-tabContent-v2: var(--surface_container, #1f1f25) !important;
+        --feds-borderColor-localnav-v2: var(--outline_variant, #46464f) !important;
+        --feds-skeleton-color-1: var(--surface_container_high, #2a292f) !important;
+        --feds-skeleton-color-2: var(--surface_container, #1f1f25) !important;
+        --feds-skeleton-color-3: var(--surface_container_high, #2a292f) !important;
+    }
+
+    html,
+    body {
+        background-color: var(--surface, #131318) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    /* ---- Global navigation ---- */
+    header,
+    #feds-topnav,
+    .feds-navBar-wrapper,
+    .global-navigation,
+    .globalnavheader,
+    .globalNavHeader,
+    #feds-header,
+    .feds-nav,
+    .feds-navItem,
+    .feds-menu,
+    .feds-popup {
+        background-color: var(--surface_container_low, #1b1b21) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    .feds-navLink,
+    .feds-navLink--hoverCaret,
+    .feds-navLink--active,
+    .feds-navLink-description,
+    .feds-signIn,
+    .feds-navList-item {
+        background-color: transparent !important;
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    .feds-navLink:hover,
+    .feds-navLink:focus,
+    .feds-navLink--active {
+        color: var(--primary, #bec2ff) !important;
+    }
+
+    .feds-cta,
+    .feds-cta--primary,
+    a.feds-cta.feds-cta--primary {
+        background-color: var(--primary, #bec2ff) !important;
+        color: var(--on_primary, #272b60) !important;
+        border-color: var(--primary, #bec2ff) !important;
+    }
+
+    .feds-cta:hover {
+        background-color: var(--primary_fixed_dim, #bec2ff) !important;
+    }
+
+    /* ---- Footer ---- */
+    footer,
+    #feds-footernav,
+    .global-footer,
+    .feds-footer {
+        background-color: var(--surface_container_low, #1b1b21) !important;
+        color: var(--on_surface_variant, #c7c5d0) !important;
+        border-top: 1px solid var(--outline_variant, #46464f) !important;
+    }
+
+    footer a,
+    .global-footer a,
+    .feds-footer a {
+        color: var(--primary, #bec2ff) !important;
+    }
+
+    /* ---- Main content ---- */
+    /* Dexter layout blocks often carry author-picked light fills */
+    [class*="dexter-"],
+    .dexter-Columns-column {
+        background-color: transparent !important;
+    }
+
+    .dexter-Card,
+    .dexter-Panel,
+    .dexter-Modal {
+        background-color: var(--surface_container_low, #1b1b21) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    main,
+    .feds-topnav-wrapper,
+    .globalnavheader,
+    #title-bar,
+    .cmp-text,
+    .column-ua03l03,
+    .column-jc13lag,
+    .column-mx23lpn,
+    .dexter-Columns {
+        background-color: var(--surface, #131318) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    .feds-topnav-wrapper {
+        background-color: var(--surface_container_low, #1b1b21) !important;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    /* Beta article section titles + publish metadata (the site leaves them black/grey) */
+    span.sectionTitle {
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    #root_flex .publish-date,
+    #root_flex .publish-date-label {
+        color: var(--on_surface_variant, #c7c5d0) !important;
+    }
+
+    p, li, dd, dt, figcaption, blockquote, td, th {
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    a {
+        color: var(--primary, #bec2ff) !important;
+    }
+
+    a:hover {
+        color: var(--tertiary, #e8b9d5) !important;
+    }
+
+    /* ---- Spectrum components ---- */
+    .spectrum-Card,
+    .spectrum-Popover,
+    .spectrum-Dialog,
+    .spectrum-Menu,
+    .spectrum-QuickActions,
+    .spectrum-Toast,
+    .spectrum-Tooltip,
+    .dexter-Card,
+    .dexter-Panel {
+        background-color: var(--surface_container_low, #1b1b21) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    .spectrum-Button,
+    .spectrum-ActionButton,
+    .spectrum-Button--secondary,
+    .spectrum-Button--cta {
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    .spectrum-Button--cta,
+    .spectrum-Button--accent,
+    a.spectrum-Button.spectrum-Button--cta {
+        background-color: var(--primary, #bec2ff) !important;
+        color: var(--on_primary, #272b60) !important;
+        border-color: var(--primary, #bec2ff) !important;
+    }
+
+    .spectrum-Button--secondary {
+        background-color: var(--surface_container_high, #2a292f) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    .spectrum-Button-label,
+    .spectrum-Button--secondary .spectrum-Button-label,
+    .spectrum-Button--cta .spectrum-Button-label {
+        color: inherit !important;
+    }
+
+    /* Language / country selector */
+    [class*="country"],
+    [class*="Country"],
+    [class*="language"],
+    [class*="Language"],
+    #feds-countrySelector,
+    .feds-countrySelector {
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    /* Promo stickers / feedback widgets */
+    .sticker,
+    [class*="feedback"],
+    [class*="Feedback"] {
+        background-color: var(--surface_container_high, #2a292f) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    .sticker *,
+    [class*="feedback"] *,
+    [class*="Feedback"] * {
+        color: inherit !important;
+    }
+
+    .spectrum-FieldLabel,
+    .spectrum-Form-itemLabel,
+    .spectrum-Dialog-title,
+    .spectrum-Menu-itemLabel {
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    .spectrum-Menu-item:hover,
+    .spectrum-Menu-item.is-focused,
+    .spectrum-Menu-item.is-selected {
+        background-color: var(--surface_container_high, #2a292f) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    .spectrum-Divider {
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    /* ---- Forms / code / tables ---- */
+    input,
+    textarea,
+    select,
+    button {
+        background-color: var(--surface_container, #1f1f25) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--on_surface_variant, #c7c5d0) !important;
+        opacity: 1 !important;
+    }
+
+    button,
+    input[type="submit"],
+    input[type="button"] {
+        background-color: var(--surface_container_high, #2a292f) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    code,
+    pre,
+    kbd,
+    samp {
+        background-color: var(--surface_container_high, #2a292f) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    table {
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    th {
+        background-color: var(--surface_container_high, #2a292f) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    td {
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    hr {
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    ::selection {
+        background-color: var(--primary, #bec2ff);
+        color: var(--on_primary, #272b60);
+    }
+
+    * {
+        scrollbar-color: var(--outline_variant, #46464f) var(--surface, #131318);
+    }
+
+    /* ---- Top nav / breadcrumb strip ---- */
+    .flex_top_nav,
+    .feds-topnav-wrapper,
+    .homePageLinkSection {
+        background-color: var(--surface_container_low, #231917) !important;
+        color: var(--on_surface, #f1dfda) !important;
+        border-color: var(--outline_variant, #53433f) !important;
+    }
+
+    .homePageLinkSection a,
+    .homePageLinkSection span,
+    .homePageLinkSection div,
+    .productTitleText,
+    .helpKeyword,
+    .homePageTitle {
+        color: var(--on_surface, #f1dfda) !important;
+    }
+
+    a.topNavOpenApp {
+        background-color: var(--surface_container_high, #322825) !important;
+        color: var(--on_surface, #f1dfda) !important;
+        border-color: var(--outline_variant, #53433f) !important;
+    }
+
+    /* ---- Content cards / carousels ---- */
+    .card {
+        background-color: var(--surface_container_low, #231917) !important;
+        color: var(--on_surface, #f1dfda) !important;
+        border: 1px solid var(--outline_variant, #53433f) !important;
+    }
+
+    .card .card-heading-text,
+    .card-heading-text,
+    .footer-text {
+        color: var(--on_surface, #f1dfda) !important;
+    }
+
+    .card .footer-text {
+        color: var(--on_surface_variant, #d8c2bb) !important;
+    }
+
+    button.prev-btn,
+    button.next-btn {
+        background-color: var(--surface_container_high, #322825) !important;
+        color: var(--on_surface, #f1dfda) !important;
+        border-color: var(--outline_variant, #53433f) !important;
+    }
+
+    /* ---- Dexter layout fills (author-picked light grays) ---- */
+    [class*="dexter-Background"] {
+        background-color: transparent !important;
+        color: var(--on_surface, #f1dfda) !important;
+    }
+
+    .dexter-Position {
+        background-color: transparent !important;
+        color: var(--on_surface, #f1dfda) !important;
+    }
+
+    /* ---- Location modal ---- */
+    .locale-modalv2,
+    .locale-modal_contentv2,
+    .multi_lang_modal,
+    .react-spectrum-TabView,
+    .spectrum-Tabs,
+    [role="tablist"] {
+        background-color: var(--surface_container, #271d1b) !important;
+        color: var(--on_surface, #f1dfda) !important;
+        border-color: var(--outline_variant, #53433f) !important;
+    }
+
+    .spectrum-Tabs-itemLabel,
+    .spectrum-Tabs-itemLabel *,
+    .spectrum-TabView-panel,
+    .spectrum-TabView-panel * {
+        color: var(--on_surface_variant, #d8c2bb) !important;
+    }
+
+    .spectrum-Tabs-item.is-selected .spectrum-Tabs-itemLabel,
+    .spectrum-Tabs-item[aria-selected="true"] .spectrum-Tabs-itemLabel {
+        color: var(--primary, #ffb59d) !important;
+    }
+
+    /* ---- Misc light chrome ---- */
+    .sticker,
+    .spectrum-ActionButton {
+        background-color: var(--surface_container_high, #322825) !important;
+        color: var(--on_surface, #f1dfda) !important;
+        border-color: var(--outline_variant, #53433f) !important;
+    }
+
+
+    /* Sticky clone of the product nav keeps a hardcoded white fill */
+    .flex.apply-hover-effect,
+    .apply-hover-effect.sticky,
+    .apply-hover-effect {
+        background-color: var(--surface_container_low, #231917) !important;
+        color: var(--on_surface, #f1dfda) !important;
+    }
+
+    .productDetails,
+    .productDetails .productName,
+    .productDetails a {
+        background-color: transparent !important;
+        color: var(--on_surface, #f1dfda) !important;
+    }
+
+    .productDetails .productTitleText {
+        color: var(--on_surface, #f1dfda) !important;
+    }
+
+    .productDetails .helpKeyword {
+        color: var(--primary, #ffb59d) !important;
+    }
+
+    /* Device tabs (Desktop / Tablet / Mobile / Web) */
+    .device-dropdown-button .device-text,
+    .device-text {
+        color: var(--on_surface_variant, #d8c2bb) !important;
+    }
+
+    .selected-item .device-text,
+    .device-dropdown-button[aria-expanded="true"] .device-text {
+        color: var(--on_surface, #f1dfda) !important;
+    }
+
+    .selected-item {
+        background-color: var(--surface_container_high, #322825) !important;
+        color: var(--on_surface, #f1dfda) !important;
+    }
+
+
+    .topNavOpenAppText,
+    .topNavOpenApp .topNavOpenAppText,
+    a.topNavOpenApp span {
+        color: var(--on_surface, #f1dfda) !important;
+    }
+
+}

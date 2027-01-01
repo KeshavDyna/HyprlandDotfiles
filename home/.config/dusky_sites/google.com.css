@@ -1,0 +1,530 @@
+@-moz-document domain("google.com") {
+    :root, .jKhXsc, .YzCcne {
+      --xhUGwc: var(--surface) !important;
+      --YLNNHc: var(--primary_fixed) !important;
+      --aYn2S: var(--surface_container_highest) !important;
+      --KIZPne: var(--on_surface_variant) !important;
+      --XKMDxc: var(--surface_container_low) !important;
+      --xPpiM: var(--surface) !important;
+      --XKMDxc: var(--surface) !important;
+      --Lm570b: var(--surface_bright) !important;
+      --JKqx2: var(--primary) !important;
+      --gS5jXb: var(--outline_variant) !important;
+      --m3c6: var(--surface_bright) !important;
+      --cIehld: var(--surface) !important;
+    }
+    
+    .RNNXgb, .aajZCb, .kzKS5c {
+      background: var(--surface_container_high) !important;
+    }
+    
+    .sbhl, .NrdQVe, .NzSfif {
+      background: var(--surface_container) !important;
+    }
+    
+    .ho072b, .qEn1od, .Vt1EGb, .f6F9Be, .c93Gbe {
+      background: var(--surface) !important;
+    }
+    
+    .T14B5e input[type="submit"] {
+      background-color: var(--surface_container) !important;
+      border: 1px solid var(--outline_variant) !important;
+    }
+    .T14B5e input[type="submit"]:hover {
+      background-color: var(--surface_container) !important;
+      border: 1px solid var(--outline) !important;
+    }
+    
+    .RDmXvc {
+      background-image: linear-gradient(transparent 0px,var(--surface) 52px,var(--xhUGwc) 80px) !important;
+    }
+    
+    .vIifob {
+      background: var(--surface_bright) !important;
+    }
+    
+    .DV7the {
+      color: var(--primary) !important;
+    }
+    /* >>> dusky:picks - managed by the Visual Picker, one rule per line */
+    div[role="contentinfo"] { background-color: var(--background) !important; color: var(--on_background) !important; border-color: var(--outline_variant) !important; } /* dusky key=sel%1Fdiv%5Brole%3D%22contentinfo%22%5D%1Fbg | bg: background */
+    div.esoFne { background-color: var(--surface_container_lowest) !important; color: var(--on_surface) !important; border-color: var(--outline_variant) !important; } /* dusky key=sel%1Fdiv.esoFne%1Fbg | bg: surface_container_lowest */
+    div.Zze5V { background: transparent !important; box-shadow: none !important; } /* dusky key=sel%1Fdiv.Zze5V%1Fbg | bg: transparent */
+    path { fill: var(--primary) !important; color: var(--primary) !important; } /* dusky key=sel%1Fpath%1Ffill | fill: primary */
+    button.HxxZfc.mY3e9c.u9H4O { background-color: var(--primary_container) !important; color: var(--on_primary_container) !important; border-color: var(--outline_variant) !important; } /* dusky key=sel%1Fbutton.HxxZfc.mY3e9c.u9H4O%1Fbg | bg: primary_container */
+    #rw0ISc { background-color: var(--surface_container_lowest) !important; color: var(--on_surface) !important; border-color: var(--outline_variant) !important; } /* dusky key=sel%1F%23rw0ISc%1Fbg | bg: surface_container_lowest */
+    div.wv9iH.MjJqGe.cd29Sd > svg.FJ6RFd > path:nth-of-type(1) { fill: var(--surface_container_lowest) !important; color: var(--surface_container_lowest) !important; } /* dusky key=sel%1Fdiv.wv9iH.MjJqGe.cd29Sd%20%3E%20svg.FJ6RFd%20%3E%20path%3Anth-of-type(1)%1Ffill | fill: surface_container_lowest */
+    div.niO4u.VDgVie.SlP8xc { background-color: var(--primary_container) !important; color: var(--on_primary_container) !important; border-color: var(--outline_variant) !important; } /* dusky key=sel%1Fdiv.niO4u.VDgVie.SlP8xc%1Fbg | bg: primary_container */
+    div.bvUkz { background-color: var(--on_tertiary) !important; } /* dusky key=sel%1Fdiv.bvUkz%1Fbg | bg: on_tertiary */
+    button.uMMzHc { background-color: var(--inverse_on_surface) !important; } /* dusky key=sel%1Fbutton.uMMzHc%1Fbg | bg: inverse_on_surface */
+    /* <<< dusky:picks */
+
+    /* ---- Shared base ---- */
+    :root,
+    html,
+    body {
+        color-scheme: dark !important;
+        background-color: var(--surface, #131318) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    /* Google's search page uses a larger set of design tokens than the
+       homepage; map the common ones to the palette as well. */
+    :root,
+    .jKhXsc,
+    .YzCcne,
+    .f6F9Be,
+    .c93Gbe {
+        --bbQxAb: var(--primary, #bec2ff) !important;
+        --YLNNHc: var(--on_surface, #e4e1e9) !important;
+        --KIZPne: var(--on_surface_variant, #c7c5d0) !important;
+        --xhUGwc: var(--surface, #131318) !important;
+        --aYn2S: var(--surface_container_high, #2a292f) !important;
+        --XKMDxc: var(--surface_container_low, #1b1b21) !important;
+        --xPpiM: var(--surface, #131318) !important;
+        --Lm570b: var(--surface_container, #1f1f25) !important;
+        --JKqx2: var(--primary, #bec2ff) !important;
+        --gS5jXb: var(--outline_variant, #46464f) !important;
+        --m3c6: var(--surface_container, #1f1f25) !important;
+        --cIehld: var(--surface, #131318) !important;
+        --V9tjod: var(--primary, #bec2ff) !important;
+        --Wmwad: var(--on_surface, #e4e1e9) !important;
+        --EyL8Vc: var(--surface_container, #1f1f25) !important;
+        --o7KxAc: var(--on_surface_variant, #c7c5d0) !important;
+        --nFGR8d: var(--surface_container_high, #2a292f) !important;
+        --vW7fVb: var(--surface_container_low, #1b1b21) !important;
+        --N0zEgd: var(--outline_variant, #46464f) !important;
+        --Gg8cwb: var(--on_surface, #e4e1e9) !important;
+        --fQ4bF: var(--on_surface_variant, #c7c5d0) !important;
+        --Z0LcW: var(--surface_container, #1f1f25) !important;
+        --PdAKRc: var(--on_surface, #e4e1e9) !important;
+        --mXwfNd: var(--outline_variant, #46464f) !important;
+        --uU37Db: var(--error, #ffb4ab) !important;
+        --Tv5GF: var(--surface_container_high, #2a292f) !important;
+        --jTvU2c: var(--surface_container_low, #1b1b21) !important;
+        --qR0wKb: var(--on_surface_variant, #c7c5d0) !important;
+        --e7m7Jc: var(--surface_container, #1f1f25) !important;
+    }
+
+    /* ---- Search results chrome ---- */
+    #search,
+    #rso,
+    #center_col,
+    #rcnt,
+    #topabar,
+    #top_nav,
+    #hdtb,
+    #hdtb-msb,
+    #botstuff,
+    #foot,
+    #footcnt,
+    .T14B5e,
+    .crJ18e,
+    .LHJvCe,
+    #result-stats,
+    .KP7LCb,
+    .dURPMd,
+    .MjjYud,
+    .g,
+    .tF2Cxc,
+    .yuRUbf,
+    .VwiC3b,
+    .IsZvec,
+    .lr_container,
+    .related-question-pair,
+    .wQiwMc,
+    .ULSxyf,
+    .BGd9F,
+    .cUnQKe,
+    .ez24Df,
+    .u60jwe,
+    .TbwUpd {
+        background-color: transparent !important;
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    #center_col,
+    #rcnt,
+    #search,
+    #botstuff,
+    .dURPMd,
+    .MjjYud,
+    .g,
+    .ULSxyf,
+    .related-question-pair,
+    .cUnQKe {
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    /* Result titles / URLs / snippets */
+    .LC20lb,
+    .DKV0Md,
+    h3,
+    #search h3 {
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    .VwiC3b,
+    .IsZvec,
+    .st,
+    .VwiC3b span,
+    .MUxGbd,
+    .aCOpRe,
+    .hgKElc,
+    #result-stats,
+    .LHJvCe,
+    .qLRKHc,
+    .GI74Re {
+        color: var(--on_surface_variant, #c7c5d0) !important;
+    }
+
+    cite,
+    .iUh30,
+    .tjvcx,
+    .byr,
+    .TbwUpd,
+    .yuRUbf cite {
+        color: var(--primary, #bec2ff) !important;
+    }
+
+    #search a,
+    #rso a,
+    #center_col a,
+    .yuRUbf a,
+    .LC20lb {
+        color: var(--primary, #bec2ff) !important;
+    }
+
+    #search a:visited,
+    #rso a:visited,
+    .LC20lb:visited {
+        color: var(--tertiary, #e8b9d5) !important;
+    }
+
+    /* Tabs / filters */
+    #hdtb a,
+    .hdtb-mitem a,
+    .hdtb-mitem,
+    .crJ18e a,
+    .T47uwc a {
+        color: var(--on_surface_variant, #c7c5d0) !important;
+    }
+
+    #hdtb a:hover,
+    .hdtb-mitem a:hover,
+    .crJ18e a:hover {
+        color: var(--primary, #bec2ff) !important;
+    }
+
+    #hdtb .hdtb-mitem.hdtb-msel,
+    #hdtb .hdtb-mitem.hdtb-msel a,
+    .crJ18e .R1QWuf {
+        color: var(--primary, #bec2ff) !important;
+        border-color: var(--primary, #bec2ff) !important;
+    }
+
+    #hdtb,
+    #topabar,
+    .hdtb-mitem {
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    /* Search field (both pages) */
+    .RNNXgb,
+    .aajZCb,
+    .kzKS5c,
+    .SDkEP,
+    .dRYYxd,
+    .ywK6Rd,
+    .gLFyf,
+    textarea.gLFyf,
+    input.gLFyf {
+        background-color: var(--surface_container, #1f1f25) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    .gLFyf::placeholder,
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--on_surface_variant, #c7c5d0) !important;
+        opacity: 1 !important;
+    }
+
+    /* Buttons (Search / I'm Feeling Lucky / filters) */
+    .T14B5e input[type="submit"],
+    input[type="submit"],
+    button,
+    .plR5qb,
+    .zsYMMe {
+        background-color: var(--surface_container_high, #2a292f) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+        border: 1px solid var(--outline_variant, #46464f) !important;
+    }
+
+    button:hover,
+    input[type="submit"]:hover {
+        background-color: var(--surface_container_highest, #34343a) !important;
+        border-color: var(--outline, #91909a) !important;
+    }
+
+    /* Footer */
+    #foot,
+    #footcnt,
+    #fbar,
+    .f6F9Be,
+    .c93Gbe,
+    #bottomads {
+        background-color: var(--surface_container_low, #1b1b21) !important;
+        color: var(--on_surface_variant, #c7c5d0) !important;
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    #foot a,
+    #fbar a,
+    .f6F9Be a,
+    .c93Gbe a {
+        color: var(--primary, #bec2ff) !important;
+    }
+
+    /* Knowledge panels / cards / ads */
+    .kp-wholepage,
+    .KpMlq,
+    .knowledge-panel,
+    .ULSxyf,
+    .u60jwe,
+    .ez24Df,
+    .BgzE1b,
+    .xpcFVe,
+    .zp-2j,
+    .fYRpH {
+        background-color: var(--surface_container_low, #1b1b21) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    .kp-wholepage h2,
+    .knowledge-panel h2 {
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    /* Bottom pagination ("Goooogle" wordmark + numbered page links).
+       The wordmark letters and the current-page "o" are background sprites on
+       span.D2pCqd/.SJajHc, so we must not clear background-image here.  Only
+       the box backgrounds (which painted a stray rectangle behind Next) are
+       neutralised. */
+    #pnnext,
+    #pnprev,
+    a.KLlkp,
+    td.bQkv1e,
+    td.dlnXYb {
+        background-color: transparent !important;
+        box-shadow: none !important;
+        border-color: transparent !important;
+    }
+
+    td.bQkv1e,
+    td.bQkv1e *,
+    td.dlnXYb,
+    td.dlnXYb *,
+    a.fl,
+    a.fl *,
+    a.KLlkp,
+    a.KLlkp *,
+    #pnnext,
+    #pnnext *,
+    #pnprev,
+    #pnprev *,
+    .DHTy1e,
+    .DHTy1e * {
+        color: var(--primary, #ffb59d) !important;
+        opacity: 1 !important;
+    }
+
+    td.bQkv1e a:hover,
+    td.bQkv1e a:hover *,
+    a.KLlkp:hover,
+    a.KLlkp:hover *,
+    #pnnext:hover,
+    #pnnext:hover *,
+    #pnprev:hover,
+    #pnprev:hover * {
+        color: var(--primary_fixed, #ffdbd0) !important;
+    }
+
+    /* Any remaining page-wide links (pagination sits outside #foot in this UI) */
+    a,
+    a * {
+        color: var(--primary, #ffb59d) !important;
+    }
+
+    hr,
+    .KTBKoe,
+    .rGm9tf {
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    ::selection {
+        background-color: var(--primary, #bec2ff);
+        color: var(--on_primary, #272b60);
+    }
+
+    * {
+        scrollbar-color: var(--outline_variant, #46464f) var(--surface, #131318);
+    }
+
+
+    /* Top bar text links (Gmail / Images) can be re-rendered dark by Google */
+    a.gb_8,
+    #gb a.gb_8,
+    header a.gb_8 {
+        color: var(--on_surface, #f1dfda) !important;
+    }
+
+    a.gb_8:hover {
+        color: var(--primary, #ffb59d) !important;
+    }
+
+
+    /* AI Mode pill: a Visual-Picker pick fills .bvUkz with on_tertiary
+       (olive); restore a palette-toned pill instead.  The site also paints a
+       blue gradient on .plR5qb .bvUkz (aim-button-gradient-*), so match that
+       selector's specificity too. */
+    div.bvUkz,
+    .plR5qb .bvUkz,
+    .plR5qb.VzUPFe .bvUkz {
+        background-color: var(--primary_container, #723520) !important;
+        background-image: none !important;
+    }
+
+    button.plR5qb,
+    button.plR5qb *,
+    .plR5qb,
+    .plR5qb *,
+    .plR5qb .bvUkz,
+    .plR5qb .bvUkz * {
+        color: var(--on_primary_container, #ffdbd0) !important;
+    }
+
+    /* Sign-in chip */
+    a.gb_A {
+        background-color: var(--primary, #ffb59d) !important;
+        color: var(--on_primary, #55200c) !important;
+        border-color: var(--primary, #ffb59d) !important;
+    }
+
+    a.gb_A span,
+    a.gb_A .gb_4 {
+        color: var(--on_primary, #55200c) !important;
+    }
+
+    a.gb_A:hover {
+        background-color: var(--primary_fixed, #ffdbd0) !important;
+    }
+
+    /* The search textarea shows a horizontal scrollbar strip under the field */
+    textarea.gLFyf,
+    input.gLFyf,
+    .gLFyf {
+        scrollbar-width: none !important;
+        overflow-x: hidden !important;
+    }
+
+    /* Google's leftover light-theme tokens (from the exported variable list) */
+    :root {
+        --EpFNW: var(--on_surface, #f1dfda) !important;
+        --IXoxUe: var(--on_surface_variant, #d8c2bb) !important;
+        --amnPwe: var(--on_surface_variant, #d8c2bb) !important;
+        --pEa0Bc: var(--on_surface_variant, #d8c2bb) !important;
+        --uLz37c: var(--on_surface_variant, #d8c2bb) !important;
+        --jINu6c: var(--on_surface, #f1dfda) !important;
+        --EoKObe: var(--on_surface, #f1dfda) !important;
+        --Nsm0ce: var(--primary, #ffb59d) !important;
+        --rrJJUc: var(--primary, #ffb59d) !important;
+        --TMYS9: var(--primary, #ffb59d) !important;
+        --ngPXTb: var(--primary, #ffb59d) !important;
+        --jwFC2e: var(--primary_container, #723520) !important;
+        --mXZkqc: var(--outline_variant, #53433f) !important;
+        --BRLwE: var(--outline_variant, #53433f) !important;
+        --vZe0jb: var(--outline, #a08d87) !important;
+        --ZEpPmd: var(--outline, #a08d87) !important;
+        --DEeStf: var(--surface_container, #271d1b) !important;
+        --YaIeMb: var(--surface_container, #271d1b) !important;
+        --gm3-sys-color-on-surface-variant: var(--on_surface_variant, #d8c2bb) !important;
+    }
+
+
+    /* The search textarea carries an 8px bottom border that renders as a
+       heavy bar under the field; remove it and any inner scrolling. */
+    textarea.gLFyf,
+    input.gLFyf,
+    .gLFyf,
+    .a4bIc {
+        border: 0 !important;
+        outline: none !important;
+        overflow: hidden !important;
+    }
+
+
+    /* ---- Result titles: always light, regardless of anchor/visited state ---- */
+    #search h3,
+    #rso h3,
+    #center_col h3,
+    #search h3 *,
+    #rso h3 *,
+    #center_col h3 *,
+    .LC20lb,
+    .LC20lb *,
+    h3.LC20lb,
+    h3.LC20lb * {
+        color: var(--on_surface, #f1dfda) !important;
+    }
+
+    #search a:visited,
+    #rso a:visited,
+    #center_col a:visited,
+    h3 a:visited,
+    .LC20lb:visited,
+    h3.LC20lb:visited {
+        color: var(--primary_fixed_dim, #ffb59d) !important;
+    }
+
+    #search a:visited h3,
+    #rso a:visited h3,
+    #search a:visited .LC20lb,
+    #rso a:visited .LC20lb {
+        color: var(--on_surface, #f1dfda) !important;
+    }
+
+    /* ---- Bold/highlighted words inside snippets (Google hardcodes #202124) ---- */
+    #search b,
+    #search strong,
+    #rso b,
+    #rso strong,
+    #center_col b,
+    #center_col strong,
+    .VwiC3b b,
+    .VwiC3b strong,
+    .MjjYud b,
+    .MjjYud strong,
+    .brs_col b,
+    .brs_col strong,
+    .related-question-pair b,
+    .related-question-pair strong,
+    .ULSxyf b,
+    .ULSxyf strong {
+        color: var(--on_surface, #f1dfda) !important;
+        font-weight: 700 !important;
+    }
+
+    /* ---- Remaining light-theme accent tokens ----
+       Pa8Wlb and todMNc are the blue/white pair used by the AI/action
+       buttons.  Map them as accent-on/on-accent so the pair stays readable
+       whichever of the two ends up as the background. */
+    :root {
+        --MoaHse: var(--primary, #ffb59d) !important;
+        --Pa8Wlb: var(--primary, #ffb59d) !important;
+        --todMNc: var(--on_primary, #55200c) !important;
+    }
+
+}

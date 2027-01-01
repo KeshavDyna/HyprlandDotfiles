@@ -1,0 +1,49 @@
+# -----------------------------------------------------------------------------
+# Zathura Matugen Color Palette (Material 3)
+# Generated dynamically by Matugen 4.2.0 — included by ~/.config/zathura/zathurarc
+# -----------------------------------------------------------------------------
+
+# Backdrop & Recolored Page
+set default-bg              "#0b1e17"
+set default-fg              "#e2f3ed"
+set recolor-lightcolor      "#0f2920"
+set recolor-darkcolor       "#e2f3ed"
+
+# Statusbar & Inputbar
+set statusbar-bg            "#123125"
+set statusbar-fg            "#bddbd0"
+set inputbar-bg             "#123125"
+set inputbar-fg             "#e2f3ed"
+
+# Completion Menu
+set completion-bg           "#123125"
+set completion-fg           "#e2f3ed"
+set completion-group-bg     "#15382b"
+set completion-group-fg     "#2ee59d"
+set completion-highlight-bg "#2ee59d"
+set completion-highlight-fg "#000000"
+
+# Index / Table of Contents
+set index-bg                "#0f2920"
+set index-fg                "#e2f3ed"
+set index-active-bg         "#2ee59d"
+set index-active-fg         "#000000"
+
+# Notifications
+set notification-bg         "#15382b"
+set notification-fg         "#e2f3ed"
+set notification-warning-bg "#ffbe61"
+set notification-warning-fg "#503200"
+set notification-error-bg   "#93000a"
+set notification-error-fg   "#ffdad6"
+
+# Highlights
+set highlight-color         "rgba(152, 211, 177, 0.35)"
+set highlight-active-color  "rgba(46, 229, 157, 0.45)"
+set highlight-fg            "#e2f3ed"
+
+# Page Loading Screen & Scrollbars
+set render-loading-bg       "#0f2920"
+set render-loading-fg       "#bddbd0"
+set scrollbar-bg            "#0b1e17"
+set scrollbar-fg            "#1b4b39"

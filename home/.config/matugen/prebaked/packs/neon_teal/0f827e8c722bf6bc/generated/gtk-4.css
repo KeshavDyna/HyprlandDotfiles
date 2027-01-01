@@ -1,0 +1,349 @@
+/* Matugen palette. Keep GTK/libadwaita widget geometry and state styling. */
+@define-color accent_color #00ffd5;
+@define-color accent_fg_color #000000;
+@define-color accent_bg_color #00ffd5;
+@define-color accent_hover_color #00ffd5;
+@define-color accent_active_color #00ffd5;
+@define-color window_bg_color #002d26;
+@define-color window_fg_color #e2f3f0;
+@define-color window_border_color #145248;
+@define-color window_outline_color #145248;
+@define-color view_bg_color #002d26;
+@define-color view_fg_color #e2f3f0;
+@define-color view_border_color #145248;
+@define-color headerbar_bg_color #002d26;
+@define-color headerbar_fg_color #e2f3f0;
+@define-color headerbar_border_color #145248;
+@define-color headerbar_backdrop_color #002d26;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.45);
+@define-color headerbar_darker_shade_color rgba(0, 0, 0, 0.65);
+@define-color headerbar_light_shade_color rgba(255, 255, 255, 0.05);
+@define-color card_bg_color #00231d;
+@define-color card_fg_color #e2f3f0;
+@define-color card_border_color #145248;
+@define-color card_shade_color rgba(0, 0, 0, 0.35);
+@define-color dialog_bg_color #00231d;
+@define-color dialog_fg_color #e2f3f0;
+@define-color popover_bg_color #00231d;
+@define-color popover_fg_color #e2f3f0;
+@define-color popover_shade_color rgba(0, 0, 0, 0.45);
+@define-color shade_color rgba(0, 0, 0, 0.35);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);
+@define-color sidebar_bg_color #002d26;
+@define-color sidebar_fg_color #e2f3f0;
+@define-color sidebar_border_color #145248;
+@define-color sidebar_backdrop_color #002d26;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.25);
+@define-color secondary_sidebar_bg_color #002d26;
+@define-color secondary_sidebar_fg_color #e2f3f0;
+@define-color secondary_sidebar_backdrop_color #002d26;
+@define-color secondary_sidebar_border_color #145248;
+@define-color secondary_sidebar_shade_color rgba(0, 0, 0, 0.25);
+@define-color thumbnail_bg_color #002d26;
+@define-color thumbnail_fg_color #e2f3f0;
+@define-color destructive_bg_color #ffb4ab;
+@define-color destructive_fg_color #690005;
+@define-color destructive_color #ffb4ab;
+@define-color destructive_hover_color #93000a;
+@define-color destructive_active_color #ffdad6;
+@define-color success_bg_color #ffffff;
+@define-color success_fg_color #393000;
+@define-color success_color #ffffff;
+@define-color success_hover_color #e1c63b;
+@define-color success_active_color #ffe255;
+@define-color warning_bg_color #92d3c0;
+@define-color warning_fg_color #00382d;
+@define-color warning_color #92d3c0;
+@define-color warning_hover_color #92d3c0;
+@define-color warning_active_color #adf0db;
+@define-color error_bg_color #ffb4ab;
+@define-color error_fg_color #690005;
+@define-color error_color #ffb4ab;
+@define-color link_color #00ffd5;
+@define-color link_visited_color #92d3c0;
+@define-color blue_1 #00ffd5;
+@define-color blue_2 #00ffd5;
+@define-color blue_3 #00ffd5;
+@define-color blue_4 #00ffd5;
+@define-color blue_5 #000000;
+@define-color green_1 #ffe255;
+@define-color green_2 #ffffff;
+@define-color green_3 #e1c63b;
+@define-color green_4 #ffe255;
+@define-color green_5 #393000;
+@define-color yellow_1 #015142;
+@define-color yellow_2 #92d3c0;
+@define-color yellow_3 #92d3c0;
+@define-color yellow_4 #adf0db;
+@define-color yellow_5 #00382d;
+@define-color orange_1 #015142;
+@define-color orange_2 #92d3c0;
+@define-color orange_3 #92d3c0;
+@define-color orange_4 #adf0db;
+@define-color orange_5 #00382d;
+@define-color red_1 #93000a;
+@define-color red_2 #ffb4ab;
+@define-color red_3 #ffb4ab;
+@define-color red_4 #ffdad6;
+@define-color red_5 #690005;
+@define-color purple_1 #ffe255;
+@define-color purple_2 #ffffff;
+@define-color purple_3 #e1c63b;
+@define-color purple_4 #ffe255;
+@define-color purple_5 #393000;
+@define-color brown_1 #005144;
+@define-color brown_2 #92d3c0;
+@define-color brown_3 #92d3c0;
+@define-color brown_4 #adf0db;
+@define-color brown_5 #00382d;
+@define-color dark_1 #002d26;
+@define-color dark_2 #00372f;
+@define-color dark_3 #00463c;
+@define-color dark_4 #005144;
+@define-color dark_5 #005b4d;
+@define-color light_1 #006a5a;
+@define-color light_2 #145248;
+@define-color light_3 #248f7e;
+@define-color light_4 #bddbd7;
+@define-color light_5 #e2f3f0;
+@define-color overview_bg_color #002d26;
+@define-color overview_fg_color #e2f3f0;
+@define-color active_toggle_bg_color #005b4d;
+@define-color active_toggle_fg_color #e2f3f0;
+@define-color border_color #145248;
+
+/* GTK's exported color names are also used by application-owned CSS and
+ * custom drawing. Keep them paired with the same palette as our widget rules. */
+@define-color theme_fg_color @window_fg_color;
+@define-color theme_text_color @view_fg_color;
+@define-color theme_bg_color @window_bg_color;
+@define-color theme_base_color @view_bg_color;
+@define-color theme_selected_bg_color #00ffd5;
+@define-color theme_selected_fg_color #000000;
+@define-color insensitive_bg_color #00372f;
+@define-color insensitive_fg_color alpha(@window_fg_color, 0.45);
+@define-color insensitive_base_color @view_bg_color;
+@define-color theme_unfocused_fg_color alpha(@window_fg_color, 0.7);
+@define-color theme_unfocused_text_color @view_fg_color;
+@define-color theme_unfocused_bg_color @window_bg_color;
+@define-color theme_unfocused_base_color @view_bg_color;
+@define-color theme_unfocused_selected_bg_color @theme_selected_bg_color;
+@define-color theme_unfocused_selected_fg_color @theme_selected_fg_color;
+@define-color unfocused_insensitive_color alpha(@window_fg_color, 0.3);
+@define-color borders @border_color;
+@define-color unfocused_borders @border_color;
+@define-color content_view_bg @view_bg_color;
+@define-color text_view_bg @view_bg_color;
+
+/* GTK 4 and libadwaita use CSS custom properties for current widgets.
+ * Named colors above remain available to apps using the older API. */
+:root {
+  --overview-bg-color: #002d26;
+  --overview-fg-color: #e2f3f0;
+  --active-toggle-bg-color: #005b4d;
+  --active-toggle-fg-color: #e2f3f0;
+  --border-color: #145248;
+  --accent-color: #00ffd5;
+  --accent-fg-color: #000000;
+  --accent-bg-color: #00ffd5;
+  --accent-hover-color: #00ffd5;
+  --accent-active-color: #00ffd5;
+  --window-bg-color: #002d26;
+  --window-fg-color: #e2f3f0;
+  --window-border-color: #145248;
+  --window-outline-color: #145248;
+  --view-bg-color: #002d26;
+  --view-fg-color: #e2f3f0;
+  --view-border-color: #145248;
+  --headerbar-bg-color: #002d26;
+  --headerbar-fg-color: #e2f3f0;
+  --headerbar-border-color: #145248;
+  --headerbar-backdrop-color: #002d26;
+  --headerbar-shade-color: rgba(0, 0, 0, 0.45);
+  --headerbar-darker-shade-color: rgba(0, 0, 0, 0.65);
+  --headerbar-light-shade-color: rgba(255, 255, 255, 0.05);
+  --card-bg-color: #00231d;
+  --card-fg-color: #e2f3f0;
+  --card-border-color: #145248;
+  --card-shade-color: rgba(0, 0, 0, 0.35);
+  --dialog-bg-color: #00231d;
+  --dialog-fg-color: #e2f3f0;
+  --popover-bg-color: #00231d;
+  --popover-fg-color: #e2f3f0;
+  --popover-shade-color: rgba(0, 0, 0, 0.45);
+  --shade-color: rgba(0, 0, 0, 0.35);
+  --scrollbar-outline-color: rgba(0, 0, 0, 0.5);
+  --sidebar-bg-color: #002d26;
+  --sidebar-fg-color: #e2f3f0;
+  --sidebar-border-color: #145248;
+  --sidebar-backdrop-color: #002d26;
+  --sidebar-shade-color: rgba(0, 0, 0, 0.25);
+  --secondary-sidebar-bg-color: #002d26;
+  --secondary-sidebar-fg-color: #e2f3f0;
+  --secondary-sidebar-backdrop-color: #002d26;
+  --secondary-sidebar-border-color: #145248;
+  --secondary-sidebar-shade-color: rgba(0, 0, 0, 0.25);
+  --thumbnail-bg-color: #002d26;
+  --thumbnail-fg-color: #e2f3f0;
+  --destructive-bg-color: #ffb4ab;
+  --destructive-fg-color: #690005;
+  --destructive-color: #ffb4ab;
+  --destructive-hover-color: #93000a;
+  --destructive-active-color: #ffdad6;
+  --success-bg-color: #ffffff;
+  --success-fg-color: #393000;
+  --success-color: #ffffff;
+  --success-hover-color: #e1c63b;
+  --success-active-color: #ffe255;
+  --warning-bg-color: #92d3c0;
+  --warning-fg-color: #00382d;
+  --warning-color: #92d3c0;
+  --warning-hover-color: #92d3c0;
+  --warning-active-color: #adf0db;
+  --error-bg-color: #ffb4ab;
+  --error-fg-color: #690005;
+  --error-color: #ffb4ab;
+  --link-color: #00ffd5;
+  --link-visited-color: #92d3c0;
+  --blue-1: #00ffd5;
+  --blue-2: #00ffd5;
+  --blue-3: #00ffd5;
+  --blue-4: #00ffd5;
+  --blue-5: #000000;
+  --green-1: #ffe255;
+  --green-2: #ffffff;
+  --green-3: #e1c63b;
+  --green-4: #ffe255;
+  --green-5: #393000;
+  --yellow-1: #015142;
+  --yellow-2: #92d3c0;
+  --yellow-3: #92d3c0;
+  --yellow-4: #adf0db;
+  --yellow-5: #00382d;
+  --orange-1: #015142;
+  --orange-2: #92d3c0;
+  --orange-3: #92d3c0;
+  --orange-4: #adf0db;
+  --orange-5: #00382d;
+  --red-1: #93000a;
+  --red-2: #ffb4ab;
+  --red-3: #ffb4ab;
+  --red-4: #ffdad6;
+  --red-5: #690005;
+  --purple-1: #ffe255;
+  --purple-2: #ffffff;
+  --purple-3: #e1c63b;
+  --purple-4: #ffe255;
+  --purple-5: #393000;
+  --brown-1: #005144;
+  --brown-2: #92d3c0;
+  --brown-3: #92d3c0;
+  --brown-4: #adf0db;
+  --brown-5: #00382d;
+  --dark-1: #002d26;
+  --dark-2: #00372f;
+  --dark-3: #00463c;
+  --dark-4: #005144;
+  --dark-5: #005b4d;
+  --light-1: #006a5a;
+  --light-2: #145248;
+  --light-3: #248f7e;
+  --light-4: #bddbd7;
+  --light-5: #e2f3f0;
+}
+
+/* Plain GTK4's built-in theme uses compiled colors rather than libadwaita's
+ * variables. Override paint properties only; retain all widget geometry. */
+window.background {
+  background-color: @window_bg_color;
+  color: @window_fg_color;
+}
+notebook > stack, .view, textview text, list, columnview, gridview {
+  background-color: @view_bg_color;
+  color: @view_fg_color;
+}
+notebook > header, headerbar, popover > contents {
+  background-color: @headerbar_bg_color;
+  color: @headerbar_fg_color;
+  border-color: @headerbar_border_color;
+  background-image: none;
+}
+notebook > header > tabs > tab {
+  color: @window_fg_color;
+  background-color: transparent;
+}
+notebook > header > tabs > tab:checked {
+  color: @accent_color;
+  box-shadow: inset 0 -3px @accent_color;
+}
+button, entry, spinbutton {
+  color: @window_fg_color;
+  background-color: #00463c;
+  background-image: none;
+  border-color: @border_color;
+}
+button:hover {
+  background-color: #005144;
+}
+/* Marked scales draw shaped handles with theme image assets. Never erase
+ * those images or fill their rectangular allocation with a solid color.
+ * Unmarked handles use CSS geometry and can be recolored directly. */
+scale:not(.marks-before):not(.marks-after):not(.color) > trough > slider {
+  background-color: @window_fg_color;
+  background-image: none;
+  border-color: @window_bg_color;
+}
+scale:not(.marks-before):not(.marks-after):not(.color) > trough > slider:hover,
+scale:not(.marks-before):not(.marks-after):not(.color) > trough > slider:active {
+  background-color: @accent_bg_color;
+}
+scale:not(.marks-before):not(.marks-after):not(.color) > trough > slider:disabled {
+  background-color: alpha(@window_fg_color, 0.45);
+}
+button:active, button:checked {
+  background-color: #00ffd5;
+  color: #000000;
+}
+button.flat:not(:hover):not(:active):not(:checked) {
+  background-color: transparent;
+  border-color: transparent;
+}
+button.suggested-action, check:checked, radio:checked, switch:checked,
+scale highlight, progressbar progress {
+  background-color: @accent_bg_color;
+  background-image: none;
+  color: @accent_fg_color;
+  border-color: @accent_bg_color;
+}
+scale trough, progressbar trough, switch {
+  background-color: #005b4d;
+  background-image: none;
+  border-color: @border_color;
+}
+row:selected, .view:selected, textview text selection {
+  background-color: #00ffd5;
+  color: #000000;
+}
+/* Stock dropdown rules are more specific than the generic selected row.
+ * Cover mouse hover and keyboard selection in both GTK popup implementations. */
+dropdown popover listview > row.activatable:selected,
+dropdown popover listview > row.activatable:selected:hover,
+combobox popover listview > row.activatable:selected,
+combobox popover listview > row.activatable:selected:hover,
+popover.menu modelbutton:selected,
+popover.menu modelbutton:selected:active,
+modelbutton.flat:hover {
+  background-color: #00ffd5;
+  background-image: none;
+  color: #000000;
+}
+separator {
+  background-color: @border_color;
+}
+button:disabled, entry:disabled, spinbutton:disabled {
+  color: alpha(@window_fg_color, 0.45);
+  background-color: #00372f;
+  background-image: none;
+}
+
+/* dusky-palette-complete */

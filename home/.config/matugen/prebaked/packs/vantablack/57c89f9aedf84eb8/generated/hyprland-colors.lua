@@ -1,0 +1,105 @@
+-- Source: Null
+
+image = "Null"
+
+
+background = "rgba(000000ff)"
+
+error = "rgba(ffb4abff)"
+
+error_container = "rgba(93000aff)"
+
+inverse_on_surface = "rgba(303030ff)"
+
+inverse_primary = "rgba(5e5e5eff)"
+
+inverse_surface = "rgba(e2e2e2ff)"
+
+on_background = "rgba(ebebebff)"
+
+on_error = "rgba(690005ff)"
+
+on_error_container = "rgba(ffdad6ff)"
+
+on_primary = "rgba(000000ff)"
+
+on_primary_container = "rgba(000000ff)"
+
+on_primary_fixed = "rgba(000000ff)"
+
+on_primary_fixed_variant = "rgba(e2e2e2ff)"
+
+on_secondary = "rgba(1b1b1bff)"
+
+on_secondary_container = "rgba(e2e2e2ff)"
+
+on_secondary_fixed = "rgba(1b1b1bff)"
+
+on_secondary_fixed_variant = "rgba(3b3b3bff)"
+
+on_surface = "rgba(ebebebff)"
+
+on_surface_variant = "rgba(ccccccff)"
+
+on_tertiary = "rgba(1b1b1bff)"
+
+on_tertiary_container = "rgba(000000ff)"
+
+on_tertiary_fixed = "rgba(ffffffff)"
+
+on_tertiary_fixed_variant = "rgba(e2e2e2ff)"
+
+outline = "rgba(6b4747ff)"
+
+outline_variant = "rgba(333333ff)"
+
+primary = "rgba(ffffffff)"
+
+primary_container = "rgba(ffffffff)"
+
+primary_fixed = "rgba(ffffffff)"
+
+primary_fixed_dim = "rgba(ffffffff)"
+
+scrim = "rgba(000000ff)"
+
+secondary = "rgba(c6c6c6ff)"
+
+secondary_container = "rgba(474747ff)"
+
+secondary_fixed = "rgba(c6c6c6ff)"
+
+secondary_fixed_dim = "rgba(abababff)"
+
+shadow = "rgba(000000ff)"
+
+source_color = "rgba(ffffffff)"
+
+surface = "rgba(080808ff)"
+
+surface_bright = "rgba(1f1f1fff)"
+
+surface_container = "rgba(0d0d0dff)"
+
+surface_container_high = "rgba(121212ff)"
+
+surface_container_highest = "rgba(171717ff)"
+
+surface_container_low = "rgba(050505ff)"
+
+surface_container_lowest = "rgba(000000ff)"
+
+surface_dim = "rgba(050505ff)"
+
+surface_tint = "rgba(c6c6c6ff)"
+
+surface_variant = "rgba(474747ff)"
+
+tertiary = "rgba(e2e2e2ff)"
+
+tertiary_container = "rgba(919191ff)"
+
+tertiary_fixed = "rgba(5e5e5eff)"
+
+tertiary_fixed_dim = "rgba(474747ff)"
+

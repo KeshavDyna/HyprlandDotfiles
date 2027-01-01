@@ -1,0 +1,206 @@
+# : Manager [[[
+
+[mgr]
+cwd = { fg = "#f3f0e2" }
+
+# Find
+find_keyword  = { fg = "#ffb4ab", bold = true, italic = true, underline = true }
+find_position = { fg = "#ffb4ab", bold = true, italic = true }
+
+# Marker
+marker_copied   = { fg = "#13edff", bg = "#13edff" }
+marker_cut      = { fg = "#79f5ff", bg = "#79f5ff" }
+marker_marked   = { fg = "#ffb4ab", bg = "#ffb4ab" }
+marker_selected = { fg = "#defcff", bg = "#defcff" }
+
+# Count
+count_copied   = { fg = "#002022", bg = "#79f5ff" }
+count_cut      = { fg = "#002022", bg = "#79f5ff" }
+count_selected = { fg = "#000000", bg = "#defcff" }
+
+# Border
+border_symbol = "│"
+border_style  = { fg = "#e9c400" }
+
+# : ]]]
+
+
+# : Indicator [[[
+
+[indicator]
+padding = { open = "█", close = "█" }
+
+# : ]]]
+
+
+# : Tabs [[[
+
+[tabs]
+active    = { fg = "#ffd700", bold = true, bg = "#3b3100" }
+inactive  = { fg = "#dbc677", bg = "#3b3100" }
+sep_inner = { open = "[", close = "]" }
+sep_outer = { open = "[", close = "]" }
+
+# : ]]]
+
+
+# : Mode [[[
+
+[mode]
+# Mode
+normal_main = { bg = "#ffd700", fg = "#000000", bold = true }
+normal_alt  = { bg = "#4d4732", fg = "#dbd6bd" }
+
+# Select mode
+select_main = { bg = "#dbc677", fg = "#3a3000", bold = true }
+select_alt  = { bg = "#4d4732", fg = "#dbd6bd" }
+
+# Unset mode
+unset_main = { bg = "#defcff", fg = "#00363a", bold = true }
+unset_alt  = { bg = "#4d4732", fg = "#dbd6bd" }
+
+# : ]]]
+
+
+# : Status [[[
+
+[status]
+sep_left  = { open = "🭁", close = "🭠" }
+sep_right = { open = "🭁", close = "🭠" }
+
+# Permissions
+perm_type  = { fg = "#927c27" }
+perm_write = { fg = "#45eeff" }
+perm_read  = { fg = "#ff2b12" }
+perm_exec  = { fg = "#00cedf" }
+perm_sep   = { fg = "#665600" }
+
+# Progress
+progress_label  = { bold = true }
+progress_normal = { fg = "#ffd700", bg = "#695600" }
+progress_error  = { fg = "#ffb4ab", bg = "#695600" }
+
+# : ]]]
+
+
+# : Which [[[
+
+[which]
+cols = 3
+mask = {}
+border = { fg = "#ffd700" }
+cand = { fg = "#ffd700" }
+rest = { fg = "#dbd6bd" }
+desc = { fg = "#f3f0e2" }
+separator = " ▶ "
+separator_style = { fg = "#f3f0e2" }
+
+# : ]]]
+
+
+# : Notify [[[
+
+[notify]
+title_info  = { fg = "#defcff" }
+title_warn  = { fg = "#ffd700" }
+title_error = { fg = "#ffb4ab" }
+
+# : ]]]
+
+
+# : Picker [[[
+
+[pick]
+border = { fg = "#ffd700" }
+active = { fg = "#defcff", bold = true }
+inactive = {}
+
+# : ]]]
+
+
+# : Input [[[
+
+[input]
+border = { fg = "#ffd700" }
+title = { fg = "#ffd700" }
+value  = { fg = "#f3f0e2" }
+selected = { bg = "#ffd700", fg = "#000000" }
+
+# : ]]]
+
+
+# : Completion [[[
+
+[cmp]
+border = { fg = "#ffd700", bg = "#000000" }
+
+# : ]]]
+
+
+# : Tasks [[[
+
+[tasks]
+border  = { fg = "#ffd700" }
+title   = {}
+hovered = { fg = "#79f5ff", underline = true }
+
+# : ]]]
+
+
+# : Confirm [[[
+
+[confirm]
+border = { fg = "#ffd700" }
+title  = { fg = "#ffd700" }
+
+# : ]]]
+
+
+# : Spot [[[
+
+[spot]
+border  = { fg = "#ffd700" }
+title   = { fg = "#ffd700" }
+tbl_col = { fg = "#ffd700" }
+
+# : ]]]
+
+
+# : Help [[[
+
+[help]
+border  = { fg = "#ffd700" }
+chord   = { fg = "#ffd700" }
+action  = {}
+hovered = { reversed = true, bold = true }
+
+# : ]]]
+
+
+# : File-specific styles [[[
+
+[filetype]
+
+rules = [
+    # Images
+    { mime = "image/*", fg = "#94e2d5" },
+
+    # Media
+    { mime = "{audio,video}/*", fg = "#f9e2af" },
+
+    # Archives
+    { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#f5c2e7" },
+
+    # Documents
+    { mime = "application/{pdf,doc,rtf}", fg = "#a6e3a1" },
+
+    # Special files
+    { url = "*", is = "orphan", bg = "#93000a" },
+    { url = "*", is = "exec", fg = "#ffdad6" },
+
+    # Fallback
+    { url = "*", fg = "#f3f0e2" },
+    { url = "*/", fg = "#e9c400" },
+]
+
+# : ]]]

@@ -1,0 +1,210 @@
+/* Internal Firefox documents only; the native host reads the declarations. */
+@-moz-document regexp("about:(?!blank(?:[?#]|$)|srcdoc(?:[?#]|$)).*"), url("chrome://global/content/print.html"), url("chrome://global/content/commonDialog.xhtml"), url("chrome://browser/content/places/places.xhtml"), url-prefix("chrome://devtools/content/") {
+:root {
+--dusky-palette-color-scheme: dark;
+
+
+    --dusky-palette-background: #1a1b26;
+
+    --dusky-palette-error: #ffb4ab;
+
+    --dusky-palette-error_container: #93000a;
+
+    --dusky-palette-inverse_on_surface: #2f3036;
+
+    --dusky-palette-inverse_primary: #305cac;
+
+    --dusky-palette-inverse_surface: #e2e2e9;
+
+    --dusky-palette-on_background: #e7e7ee;
+
+    --dusky-palette-on_error: #690005;
+
+    --dusky-palette-on_error_container: #ffdad6;
+
+    --dusky-palette-on_primary: #ffffff;
+
+    --dusky-palette-on_primary_container: #ffffff;
+
+    --dusky-palette-on_primary_fixed: #ffffff;
+
+    --dusky-palette-on_primary_fixed_variant: #0c4393;
+
+    --dusky-palette-on_secondary: #22304e;
+
+    --dusky-palette-on_secondary_container: #d5e0ff;
+
+    --dusky-palette-on_secondary_fixed: #0b1b38;
+
+    --dusky-palette-on_secondary_fixed_variant: #384666;
+
+    --dusky-palette-on_surface: #e7e7ee;
+
+    --dusky-palette-on_surface_variant: #c2c4d6;
+
+    --dusky-palette-on_tertiary: #3f2e00;
+
+    --dusky-palette-on_tertiary_container: #211700;
+
+    --dusky-palette-on_tertiary_fixed: #251a00;
+
+    --dusky-palette-on_tertiary_fixed_variant: #5a4300;
+
+    --dusky-palette-outline: #373c7c;
+
+    --dusky-palette-outline_variant: #292b3d;
+
+    --dusky-palette-primary: #7aa2f7;
+
+    --dusky-palette-primary_container: #7aa2f7;
+
+    --dusky-palette-primary_fixed: #7aa2f7;
+
+    --dusky-palette-primary_fixed_dim: #7aa2f7;
+
+    --dusky-palette-scrim: #000000;
+
+    --dusky-palette-secondary: #b8c6ec;
+
+    --dusky-palette-secondary_container: #384666;
+
+    --dusky-palette-secondary_fixed: #d8e2ff;
+
+    --dusky-palette-secondary_fixed_dim: #b8c6ec;
+
+    --dusky-palette-shadow: #000000;
+
+    --dusky-palette-source_color: #7aa2f7;
+
+    --dusky-palette-surface: #20212f;
+
+    --dusky-palette-surface_bright: #33354a;
+
+    --dusky-palette-surface_container: #242635;
+
+    --dusky-palette-surface_container_high: #292a3b;
+
+    --dusky-palette-surface_container_highest: #2d2e41;
+
+    --dusky-palette-surface_container_low: #1e1f2c;
+
+    --dusky-palette-surface_container_lowest: #1a1b26;
+
+    --dusky-palette-surface_dim: #161720;
+
+    --dusky-palette-surface_tint: #aec6ff;
+
+    --dusky-palette-surface_variant: #434751;
+
+    --dusky-palette-tertiary: #f1c040;
+
+    --dusky-palette-tertiary_container: #ca9d1c;
+
+    --dusky-palette-tertiary_fixed: #ffdf98;
+
+    --dusky-palette-tertiary_fixed_dim: #f1c040;
+
+
+
+    --dusky-palette-background_rgb: 26 27 38;
+
+    --dusky-palette-error_rgb: 255 180 171;
+
+    --dusky-palette-error_container_rgb: 147 0 10;
+
+    --dusky-palette-inverse_on_surface_rgb: 47 48 54;
+
+    --dusky-palette-inverse_primary_rgb: 48 92 172;
+
+    --dusky-palette-inverse_surface_rgb: 226 226 233;
+
+    --dusky-palette-on_background_rgb: 231 231 238;
+
+    --dusky-palette-on_error_rgb: 105 0 5;
+
+    --dusky-palette-on_error_container_rgb: 255 218 214;
+
+    --dusky-palette-on_primary_rgb: 255 255 255;
+
+    --dusky-palette-on_primary_container_rgb: 255 255 255;
+
+    --dusky-palette-on_primary_fixed_rgb: 255 255 255;
+
+    --dusky-palette-on_primary_fixed_variant_rgb: 12 67 147;
+
+    --dusky-palette-on_secondary_rgb: 34 48 78;
+
+    --dusky-palette-on_secondary_container_rgb: 213 224 255;
+
+    --dusky-palette-on_secondary_fixed_rgb: 11 27 56;
+
+    --dusky-palette-on_secondary_fixed_variant_rgb: 56 70 102;
+
+    --dusky-palette-on_surface_rgb: 231 231 238;
+
+    --dusky-palette-on_surface_variant_rgb: 194 196 214;
+
+    --dusky-palette-on_tertiary_rgb: 63 46 0;
+
+    --dusky-palette-on_tertiary_container_rgb: 33 23 0;
+
+    --dusky-palette-on_tertiary_fixed_rgb: 37 26 0;
+
+    --dusky-palette-on_tertiary_fixed_variant_rgb: 90 67 0;
+
+    --dusky-palette-outline_rgb: 55 60 124;
+
+    --dusky-palette-outline_variant_rgb: 41 43 61;
+
+    --dusky-palette-primary_rgb: 122 162 247;
+
+    --dusky-palette-primary_container_rgb: 122 162 247;
+
+    --dusky-palette-primary_fixed_rgb: 122 162 247;
+
+    --dusky-palette-primary_fixed_dim_rgb: 122 162 247;
+
+    --dusky-palette-scrim_rgb: 0 0 0;
+
+    --dusky-palette-secondary_rgb: 184 198 236;
+
+    --dusky-palette-secondary_container_rgb: 56 70 102;
+
+    --dusky-palette-secondary_fixed_rgb: 216 226 255;
+
+    --dusky-palette-secondary_fixed_dim_rgb: 184 198 236;
+
+    --dusky-palette-shadow_rgb: 0 0 0;
+
+    --dusky-palette-source_color_rgb: 122 162 247;
+
+    --dusky-palette-surface_rgb: 32 33 47;
+
+    --dusky-palette-surface_bright_rgb: 51 53 74;
+
+    --dusky-palette-surface_container_rgb: 36 38 53;
+
+    --dusky-palette-surface_container_high_rgb: 41 42 59;
+
+    --dusky-palette-surface_container_highest_rgb: 45 46 65;
+
+    --dusky-palette-surface_container_low_rgb: 30 31 44;
+
+    --dusky-palette-surface_container_lowest_rgb: 26 27 38;
+
+    --dusky-palette-surface_dim_rgb: 22 23 32;
+
+    --dusky-palette-surface_tint_rgb: 174 198 255;
+
+    --dusky-palette-surface_variant_rgb: 67 71 81;
+
+    --dusky-palette-tertiary_rgb: 241 192 64;
+
+    --dusky-palette-tertiary_container_rgb: 202 157 28;
+
+    --dusky-palette-tertiary_fixed_rgb: 255 223 152;
+
+    --dusky-palette-tertiary_fixed_dim_rgb: 241 192 64;
+
+}
+}

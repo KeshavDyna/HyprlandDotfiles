@@ -1,0 +1,28 @@
+[audio]
+mode = "soundpack"
+soundpack = "audio_pack_1"
+soundpack_dir = ""
+preset = "thocky_linear"
+volume = 0.25
+sample_rate = 0
+buffer_size = 128
+max_voices = 32
+stereo_width = 0.25
+idle_suspend_ms = 0
+
+[synthesis]
+enable_key_release = true
+release_volume = 0.35
+randomization = 0.5
+stabilizer_depth = 1.0
+
+[devices]
+enable_trackpad_sounds = false
+auto_detect_touchpads = true
+enable_mouse_sounds = false
+excluded_keywords = ["touchpad", "trackpad", "glidepoint", "magic trackpad", "clickpad"]
+
+[general]
+state_file = ""
+notifications = true
+debug = false

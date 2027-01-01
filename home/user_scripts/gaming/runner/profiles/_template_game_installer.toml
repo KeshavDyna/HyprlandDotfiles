@@ -1,0 +1,124 @@
+# ==============================================================================
+# Master Game Runner Engine (MGRE) -- Installer Profile Template (FitGirl/DODI)
+# Target: Arch Linux (rolling, Kernel >= 7.3, Python >= 3.15, Wayland / Hyprland)
+# ==============================================================================
+# PURPOSE:
+#   Temporary profile to run a Windows game installer (setup.exe + *.bin files)
+#   through the same Wine / cgroup v2 / idle-inhibitor pipeline as normal games.
+#
+# LIFECYCLE:
+#   1. cp profiles/_template_game_installer.toml profiles/<game>_install.toml
+#   2. Set [paths] game_dir to the unpacked repack folder containing setup.exe.
+#   3. Set [runtime.wine] prefix_dir to a PERSISTENT path outside any volatile
+#      RAM disk (e.g. "$XDG_DATA_HOME/wineprefixes/<game>").
+#   4. Validate & run:
+#        python3 master_runner.py validate <game>_install
+#        python3 master_runner.py run <game>_install --dry-run
+#        python3 master_runner.py run <game>_install
+#   5. Inside the installer UI, pick a persistent install directory (e.g.
+#      ~/Games/<GameName>) and uncheck bundled DirectX / VC++ redistributables.
+#   6. After installation finishes, delete <game>_install.toml and scaffold the
+#      real game profile:
+#        python3 master_runner.py init ~/Games/<GameName> --preset base_proton
+# ==============================================================================
+
+extends = "base_wine_dxvk"
+
+[meta]
+id          = "example_game_install"
+name        = "Example Game - Installer"
+version     = "1.0"
+icon        = "applications-games"
+developer   = "Example Studio"
+genre       = "Installer"
+description = "Temporary profile to run setup.exe. Delete after install and scaffold the real game with `init`."
+
+[paths]
+# Source folder containing setup.exe and repack data files.
+# If staging repacks on a RAM disk, ensure the installer's destination and
+# runtime.wine.prefix_dir point to persistent storage.
+game_dir    = "$HOME/Downloads/ExampleGame-Repack"
+executable  = "setup.exe"
+working_dir = ""
+arguments   = []
+
+[runtime]
+type = "wine"
+
+[runtime.wine]
+wine_binary         = "wine"
+prefix_dir          = "$XDG_DATA_HOME/wineprefixes/example_game"
+arch                = "win64"
+sync_mode           = "auto"
+debug               = "-all"
+large_address_aware = true
+dxvk                = true
+dxvk_config         = ""
+vkd3d               = false                   # Installer UI does not need D3D12
+dxvk_nvapi          = false
+dpi                 = 0
+desktop_integration = "preserve"
+disable_menubuilder = true
+hide_wine           = false
+reprovision         = false
+dll_overrides       = { "winemenubuilder.exe" = "", "mscoree" = "", "mshtml" = "" }
+redistributables    = []                      # Declare redists on the final game profile instead
+winetricks          = []
+
+[graphics]
+gpu                  = "integrated"           # Avoid waking dGPU for a 2D installer wizard (falls back cleanly on single-GPU hosts)
+vulkan_icd           = "auto"
+gl_threaded          = true
+low_latency          = false
+vsync                = "default"
+hdr                  = false
+shader_cache         = false                  # No shaders to cache during extraction
+shader_cache_size_gb = 1
+
+[graphics.gamescope]
+enabled = false                               # Never nest a 2D setup wizard in Gamescope
+
+[performance]
+gamemode          = true
+mangohud          = false
+fps_limit         = 0
+cpu_affinity      = ""                        # Use all cores for decompression
+scope_cpu_weight  = 0
+scope_io_weight   = 0
+scope_memory_high = ""
+
+[audio]
+driver        = "pipewire"
+quantum       = 1024
+rate          = 48000
+openal_driver = ""
+
+[input]
+sdl_gamecontrollerconfig = ""
+raw_input                = true
+
+[runner]
+auto_mount           = false                  # Loose repack files (no DwarFS mount)
+auto_unmount_on_exit = false
+mount_timeout_s      = 20.0
+use_systemd_scope    = true
+scope_slice          = "app-games.slice"
+inhibit_idle         = true
+inhibit_sleep        = true                   # Prevent suspend during long decompression
+notifications        = true
+kill_grace_s         = 8.0
+enable_io_shim       = false
+shim_readonly_assets = false
+
+[sandbox]
+enabled = false                               # Installer must write to the chosen persistent destination
+
+[hooks]
+pre_mount    = []
+post_mount   = []
+pre_launch   = []                             # e.g. ["md5sum -c MD5/fitgirl-bins.md5"]
+post_launch  = []
+post_unmount = []
+
+[env]
+# Optional installer-specific overrides

@@ -1,0 +1,117 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "data",
+        "source": "\u001b[38;2;160;32;255m       /\u005c\n\u001b[38;2;160;32;255m      /  \u005c\n\u001b[38;2;223;183;255m     /    \u005c\n\u001b[38;2;223;183;255m    /      \u005c\n\u001b[38;2;255;183;126m   /   ,,   \u005c\n\u001b[38;2;255;183;126m  /   |  |   \u005c\n\u001b[38;2;255;183;126m /_-''    ''-_\u005c\n\n\u001b[38;2;160;32;255m   d u s k y\u001b[0m",
+        "padding": {
+            "top": 6,
+            "right": 3,
+            "left": 3
+        }
+    },
+    "display": {
+        "separator": " \u001b[38;2;100;36;143m󰇙\u001b[0m ",
+        "color": {
+            "output": "38;2;236;226;243"
+        }
+    },
+    "modules": [
+        {
+            "type": "title",
+            "format": "\u001b[38;2;160;32;255m{user-name}\u001b[0m \u001b[38;2;100;36;143m@\u001b[0m \u001b[38;2;223;183;255m{host-name}\u001b[0m"
+        },
+        "break",
+        {
+            "type": "os",
+            "key": "\u001b[38;2;160;32;255m \u001b[38;2;207;189;219mos\u001b[0m",
+            "keyWidth": 14,
+            "format": "{2} {8}"
+        },
+        {
+            "type": "kernel",
+            "key": "\u001b[38;2;160;32;255m \u001b[38;2;207;189;219mkernel\u001b[0m",
+            "keyWidth": 14,
+            "format": "{2}"
+        },
+        {
+            "type": "command",
+            "key": "\u001b[38;2;160;32;255m󰦚 \u001b[38;2;207;189;219minstall\u001b[0m",
+            "keyWidth": 14,
+            "text": "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days"
+        },
+        {
+            "type": "packages",
+            "key": "\u001b[38;2;160;32;255m󰏖 \u001b[38;2;207;189;219mpkgs\u001b[0m",
+            "keyWidth": 14
+        },
+        {
+            "type": "localip",
+            "key": "\u001b[38;2;160;32;255m󰩟 \u001b[38;2;207;189;219mip\u001b[0m",
+            "keyWidth": 14,
+            "format": "{ipv4}",
+            "showPrefixLen": false
+        },
+        "break",
+        {
+            "type": "wm",
+            "key": "\u001b[38;2;223;183;255m󰈹 \u001b[38;2;207;189;219mwm\u001b[0m",
+            "keyWidth": 14,
+            "format": "{1} ({3})"
+        },
+        {
+            "type": "shell",
+            "key": "\u001b[38;2;223;183;255m󰒉 \u001b[38;2;207;189;219mshell\u001b[0m",
+            "keyWidth": 14,
+            "format": "{1}"
+        },
+        {
+            "type": "terminal",
+            "key": "\u001b[38;2;223;183;255m \u001b[38;2;207;189;219mterm\u001b[0m",
+            "keyWidth": 14,
+            "format": "{1}"
+        },
+        {
+            "type": "display",
+            "key": "\u001b[38;2;223;183;255m󰹍 \u001b[38;2;207;189;219mdisplay\u001b[0m",
+            "keyWidth": 14,
+            "format": "{4}x{5} @ {3}Hz"
+        },
+        "break",
+        {
+            "type": "cpu",
+            "key": "\u001b[38;2;255;183;126m󰍛 \u001b[38;2;207;189;219mcpu\u001b[0m",
+            "keyWidth": 14,
+            "format": "{1}"
+        },
+        {
+            "type": "command",
+            "key": "\u001b[38;2;255;183;126m󰆧 \u001b[38;2;207;189;219march\u001b[0m",
+            "keyWidth": 14,
+            "text": "/lib/ld-linux-x86-64.so.2 --help | awk '/supported, searched/ {print $1; exit}'"
+        },
+        {
+            "type": "gpu",
+            "key": "\u001b[38;2;255;183;126m󰢮 \u001b[38;2;207;189;219mgpu\u001b[0m",
+            "keyWidth": 14,
+            "format": "{2}"
+        },
+        {
+            "type": "memory",
+            "key": "\u001b[38;2;255;183;126m󰉿 \u001b[38;2;207;189;219mmemory\u001b[0m",
+            "keyWidth": 14,
+            "format": "{1} / {2} ({3})"
+        },
+        {
+            "type": "disk",
+            "key": "\u001b[38;2;255;183;126m󰉋 \u001b[38;2;207;189;219mdisk\u001b[0m",
+            "keyWidth": 14,
+            "format": "{1} / {2} ({3}) - {9}",
+            "folders": "/"
+        },
+        "break",
+        {
+            "type": "colors",
+            "symbol": "circle"
+        }
+    ]
+}

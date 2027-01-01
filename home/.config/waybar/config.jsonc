@@ -1,0 +1,63 @@
+[
+    {
+        "name": "main",
+        "output": "DP-2",
+        "layer": "top",
+        "position": "top",
+        "height": 36,
+        "include": [
+            "~/.config/waybar/modules/window.jsonc",
+            "~/.config/waybar/modules/clock.jsonc",
+            "~/.config/waybar/modules/bluetooth.jsonc",
+            "~/.config/waybar/modules/network.jsonc",
+            "~/.config/waybar/modules/taskbar.jsonc",
+            "~/.config/waybar/modules/weather.jsonc",
+            "~/.config/waybar/modules/wireplumber.jsonc",
+            "~/.config/waybar/modules/tray.jsonc"
+        ],
+        "modules-left": [
+            "custom/launcher",
+            "tray"
+        ],
+        "modules-center": [
+            "hyprland/workspaces",
+            "group/clock"
+        ],
+        "modules-right": [
+            "bluetooth",
+            "network",
+            "wireplumber",
+            "custom/weather"
+        ],
+        "custom/launcher": {
+            "format": "󰌽",
+            "on-click": "\"$HOME/.local/bin/dusky_center\"",
+            "on-click-right": "\"$HOME/.local/bin/dusky_tray\"",
+            "tooltip-format": "Left click: DynaMite Center\nRight click: DynaMite Tray"       }
+    },
+    {
+        "name": "secondary",
+        "output": "DP-1",
+        "layer": "top",
+        "position": "top",
+        "height": 36,
+        "include": [
+            "~/.config/waybar/modules/window.jsonc",
+            "~/.config/waybar/modules/clock.jsonc",
+            "~/.config/waybar/modules/bluetooth.jsonc",
+            "~/.config/waybar/modules/network.jsonc",
+            "~/.config/waybar/modules/taskbar.jsonc",
+            "~/.config/waybar/modules/weather.jsonc"
+        ],
+        "modules-left": [
+            "hyprland/window"
+        ],
+        "modules-center": [
+            "hyprland/workspaces",
+            "hyprland/submap"
+        ],
+        "modules-right": [
+            "group/clock"
+        ]
+    }
+]

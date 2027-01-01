@@ -1,0 +1,105 @@
+/*
+* Css Colors
+* Generated with Matugen
+*/
+
+    @define-color background #002233;
+
+    @define-color error #ffb4ab;
+
+    @define-color error_container #93000a;
+
+    @define-color inverse_on_surface #293232;
+
+    @define-color inverse_primary #006a6a;
+
+    @define-color inverse_surface #dbe4e3;
+
+    @define-color on_background #e2edf3;
+
+    @define-color on_error #690005;
+
+    @define-color on_error_container #ffdad6;
+
+    @define-color on_primary #000000;
+
+    @define-color on_primary_container #000000;
+
+    @define-color on_primary_fixed #000000;
+
+    @define-color on_primary_fixed_variant #004f4f;
+
+    @define-color on_secondary #003737;
+
+    @define-color on_secondary_container #b0f0ef;
+
+    @define-color on_secondary_fixed #002020;
+
+    @define-color on_secondary_fixed_variant #004f4f;
+
+    @define-color on_surface #e2edf3;
+
+    @define-color on_surface_variant #bdd1db;
+
+    @define-color on_tertiary #383100;
+
+    @define-color on_tertiary_container #524800;
+
+    @define-color on_tertiary_fixed #201c00;
+
+    @define-color on_tertiary_fixed_variant #504700;
+
+    @define-color outline #246b8f;
+
+    @define-color outline_variant #143d52;
+
+    @define-color primary #00ffff;
+
+    @define-color primary_container #00ffff;
+
+    @define-color primary_fixed #00ffff;
+
+    @define-color primary_fixed_dim #00ffff;
+
+    @define-color scrim #000000;
+
+    @define-color secondary #93d2d1;
+
+    @define-color secondary_container #035252;
+
+    @define-color secondary_fixed #aeeeed;
+
+    @define-color secondary_fixed_dim #93d2d1;
+
+    @define-color shadow #000000;
+
+    @define-color source_color #00ffff;
+
+    @define-color surface #002c42;
+
+    @define-color surface_bright #004b70;
+
+    @define-color surface_container #00334d;
+
+    @define-color surface_container_high #003a57;
+
+    @define-color surface_container_highest #004161;
+
+    @define-color surface_container_low #00293d;
+
+    @define-color surface_container_lowest #002233;
+
+    @define-color surface_dim #001b29;
+
+    @define-color surface_tint #00dddd;
+
+    @define-color surface_variant #3a4a49;
+
+    @define-color tertiary #ffffff;
+
+    @define-color tertiary_container #fce442;
+
+    @define-color tertiary_fixed #fce442;
+
+    @define-color tertiary_fixed_dim #dec723;
+

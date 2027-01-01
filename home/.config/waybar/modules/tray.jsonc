@@ -1,0 +1,8 @@
+{
+    "tray": {
+        "icon-size": 15,
+        "spacing": 6,
+        "show-passive-items": true,
+	"ignore-list": ["nm-applet"]
+    }
+}

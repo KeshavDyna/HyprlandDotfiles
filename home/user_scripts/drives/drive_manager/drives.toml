@@ -1,0 +1,119 @@
+# ==============================================================================
+# UNIVERSAL DRIVE MANAGER — FLEET CONFIGURATION (schema enforced by drive_manager.py)
+# ==============================================================================
+# [drives.<name>]      name: [A-Za-z0-9][A-Za-z0-9_.-]{0,63}
+#   type          = "PROTECTED" | "SIMPLE" | "FTP"  REQUIRED
+#   mountpoint    = "/mnt/x" | "~/.config/x"        REQUIRED  (~ and $VARS expanded; must be absolute, not / or $HOME)
+#   outer_uuid    = "<blkid UUID or GPT PARTUUID>"  REQUIRED for local drives; forbidden for FTP (raw partition while LOCKED)
+#   inner_uuid    = "<blkid UUID>"                  REQUIRED for PROTECTED; forbidden for SIMPLE and FTP
+#   hint          = "<string>"                      OPTIONAL  shown before manual prompts (never a secret)
+#   fstype        = "ext4"|"btrfs"|"ntfs"|"exfat".. OPTIONAL  always Linux 7.1+ in-kernel 'ntfs' driver ('ntfs3' rejected)
+#   mount_options = ["opt", ...]                    OPTIONAL  one option per element; "force" is rejected
+#   symlinks      = ["~/.link", ...]                OPTIONAL  healed atomically on unlock (existing paths renamed, never deleted)
+#   post_unlock   = ["cmd", ...]                    OPTIONAL  unprivileged commands run after mount & symlinks are ready
+#   pre_lock      = ["cmd", ...]                    OPTIONAL  unprivileged commands run before unmount (only when mounted)
+#   post_lock     = ["cmd", ...]                    OPTIONAL  unprivileged commands run after unmount & container closure
+#   host          = "<hostname|IP>"                 REQUIRED for FTP; forbidden for local drives
+#   port          = 21                              OPTIONAL for FTP (default 21; 1..65535); forbidden for local drives
+#   remote        = "<name>"                        OPTIONAL for FTP (unique rclone cache identity; defaults to drive name)
+#
+# UUID CASE IS SIGNIFICANT (/dev/disk/by-uuid and /dev/disk/by-partuuid are case-sensitive):
+#   ext4/btrfs/xfs/LUKS/PARTUUID -> lowercase 8-4-4-4-12   NTFS -> UPPERCASE 16 hex   FAT/exFAT -> UPPERCASE XXXX-XXXX
+# Non-POSIX filesystems (ntfs, vfat, exfat, msdos) automatically receive the invoking user's uid/gid at runtime;
+# explicit uid=/gid= values are rewritten to the invoking user. dmask=022,fmask=133 is added only if mount_options is empty.
+# TRIM policy is automatic: non-rotational + discard-capable (queue/discard_max_bytes > 0) + supported fs -> transient
+# fstrim unit, unless a discard mount option is already active.
+# Any unknown key, duplicate UUID/mountpoint/symlink/remote, or malformed UUID aborts with exit 1 before touching sudo.
+# ==============================================================================
+
+# ---------------------------------------------------------------- SSD / NVMe --
+
+[drives.windows]
+type          = "SIMPLE"
+mountpoint    = "/mnt/windows"
+outer_uuid    = "848A215E8A214E4C"
+fstype        = "ntfs"
+mount_options = ["noatime", "umask=002", "windows_names", "iocharset=utf8"]
+
+[drives.browser]
+type          = "PROTECTED"
+mountpoint    = "~/.config/mozilla"
+outer_uuid    = "65541589-e0e0-4cc0-99f4-9b179f05ffb5"
+inner_uuid    = "b982f02e-32f6-40cd-86de-964c90676cc2"
+hint          = "LAP_P"
+fstype        = "ext4"
+mount_options = ["noatime", "lazytime", "delalloc", "commit=20"]
+symlinks      = ["~/.mozilla"]
+post_unlock   = ['python3 "$HOME/user_scripts/firefox/optimize_firefox.py" --sync --disk-fallback && systemctl --user start dusky_firefox_cache.service']
+pre_lock      = ['systemctl --user stop dusky_firefox_cache.service && python3 "$HOME/user_scripts/firefox/optimize_firefox.py" --unsync']
+
+[drives.media]
+type          = "PROTECTED"
+mountpoint    = "/mnt/media"
+outer_uuid    = "98353f6a-b21b-4966-9f57-948678bde66d"
+inner_uuid    = "a7230e67-34e8-4cd2-981d-ea02d1253539"
+hint          = "LAP_P"
+fstype        = "ext4"
+mount_options = ["noatime", "lazytime", "delalloc", "commit=20"]
+
+# ------------------------------------------------------- Rotational HDD (no TRIM) --
+
+[drives.fast]
+type          = "PROTECTED"
+mountpoint    = "/mnt/fast"
+outer_uuid    = "542c6463-2ad7-4e88-b577-2f47650f7555"
+inner_uuid    = "8c1f87fc-dcea-4d2e-81fd-d8028c0fa86b"
+hint          = "game_simple"
+fstype        = "ext4"
+mount_options = ["noatime", "lazytime", "delalloc", "commit=20"]
+
+[drives.slow]
+type          = "PROTECTED"
+mountpoint    = "/mnt/slow"
+outer_uuid    = "e15929e5-417f-4761-b478-55c9a7c24220"
+inner_uuid    = "5A921A119219F26D"
+hint          = "game_simple"
+fstype        = "ntfs"
+mount_options = ["noatime", "umask=002", "windows_names", "iocharset=utf8"]
+
+[drives.wdfast]
+type          = "PROTECTED"
+mountpoint    = "/mnt/wdfast"
+outer_uuid    = "953a147e-a346-4fea-91f4-a81ec97fa56a"
+inner_uuid    = "46798d3b-cda7-4031-818f-37a06abbeb37"
+hint          = "game_simple"
+fstype        = "btrfs"
+mount_options = ["noatime", "compress=zstd:3", "space_cache=v2", "autodefrag", "subvol=/"]
+
+[drives.wdslow]
+type          = "PROTECTED"
+mountpoint    = "/mnt/wdslow"
+outer_uuid    = "01f38f5b-86de-4499-b93f-6c982e2067cb"
+inner_uuid    = "2765359f-232e-4165-bc69-ef402b50c74c"
+hint          = "game_simple"
+fstype        = "btrfs"
+mount_options = ["noatime", "compress=zstd:3", "space_cache=v2", "autodefrag", "subvol=/"]
+
+# ------------------------------------------------------------------ USB enclosure --
+
+[drives.enclosure]
+type          = "PROTECTED"
+mountpoint    = "/mnt/enclosure"
+outer_uuid    = "bde4bde0-19f7-4ba9-a0f0-541fec19beb6"
+inner_uuid    = "5A428B8A428B6A19"
+hint          = "pass_p"
+fstype        = "ntfs"
+mount_options = ["noatime", "umask=002", "windows_names", "iocharset=utf8"]
+
+# ---------------------------------------------------------------- iPhone FTP --
+# FTP accepts host/port/remote plus mountpoint, hint and lifecycle hooks.
+# UUIDs, fstype, mount_options and symlinks are local-drive-only.
+# remote is a stable rclone cache identity: retain it while pending writes exist.
+# Credentials: drive_manager.py set-password duskie (Secret Service, ftp:duskie).
+# Writes-only cache, 1ms queued write-back with retries; lock checks uploads/dirty data.
+[drives.duskie]
+type       = "FTP"
+mountpoint = "/mnt/zram1/duskie"
+host       = "192.168.29.226" # update here when the phone's LAN address changes
+port       = 2121
+remote     = "duskie-iphone" # FTP root / maps to the folder selected in Duskie Settings

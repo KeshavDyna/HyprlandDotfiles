@@ -1,0 +1,17 @@
+[Unit]
+Description=VNC desktop sharing over WayVNC
+After=graphical-session.target
+PartOf=graphical-session.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+ExecCondition=/usr/bin/systemctl --user is-enabled --quiet dusky_vnc_desktop.service
+ExecStart="/usr/bin/python3" "%h/user_scripts/networking/vnc/vnc_setup.py" "serve"
+Restart=always
+RestartSec=5
+RestartSteps=5
+RestartMaxDelaySec=30
+
+[Install]
+WantedBy=default.target graphical-session.target

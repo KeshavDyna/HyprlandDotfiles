@@ -1,0 +1,166 @@
+@-moz-document domain("news.ycombinator.com") {
+    /* >>> dusky:picks - managed by the Visual Picker, one rule per line */
+    /* <<< dusky:picks */
+
+    :root {
+        color-scheme: dark !important;
+    }
+
+    html,
+    body {
+        background-color: var(--surface, #131318) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    #hnmain {
+        background-color: var(--surface_container_low, #1b1b21) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    /* Orange header bar becomes the accent container */
+    #hnmain td[bgcolor="#ff6600"],
+    #hnmain td[style*="ff6600"],
+    #hnmain tr:first-child > td,
+    #hnmain > tbody > tr:first-child > td {
+        background-color: var(--primary_container, #3e4278) !important;
+        color: var(--on_primary_container, #e0e0ff) !important;
+    }
+
+    #hnmain tr:first-child a,
+    #hnmain tr:first-child .pagetop,
+    #hnmain tr:first-child .pagetop a,
+    #hnmain tr:first-child b,
+    #hnmain tr:first-child span {
+        color: var(--on_primary_container, #e0e0ff) !important;
+    }
+
+    /* Story text and links */
+    .title,
+    .title a,
+    .storylink,
+    a.storylink {
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    .title a:visited,
+    .storylink:visited {
+        color: var(--on_surface_variant, #c7c5d0) !important;
+    }
+
+    a {
+        color: var(--primary, #bec2ff) !important;
+    }
+
+    a:visited {
+        color: var(--tertiary, #e8b9d5) !important;
+    }
+
+    .rank,
+    .subtext,
+    .subtext a,
+    .score,
+    .comhead,
+    .comhead a,
+    .sitebit,
+    .sitebit a,
+    .age,
+    .age a,
+    .reply a,
+    .navs,
+    .navs a {
+        color: var(--on_surface_variant, #c7c5d0) !important;
+    }
+
+    .subtext a:hover,
+    .comhead a:hover,
+    .reply a:hover {
+        color: var(--primary, #bec2ff) !important;
+    }
+
+    .comment,
+    .comment a,
+    .commtext,
+    .commtext a,
+    .default,
+    .story,
+    .story p {
+        color: var(--on_surface, #e4e1e9) !important;
+    }
+
+    .comment {
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    /* Spacer rows and the grey rule lines */
+    .spacer,
+    .morespace {
+        background-color: transparent !important;
+    }
+
+    #hnmain td[style*="height:2px"],
+    #hnmain td[style*="height: 2px"],
+    .title + td {
+        background-color: var(--outline_variant, #46464f) !important;
+    }
+
+    .morelink,
+    a.morelink {
+        color: var(--primary, #bec2ff) !important;
+        background-color: transparent !important;
+    }
+
+    /* Forms (login, submit, search) */
+    input,
+    textarea,
+    select,
+    button {
+        background-color: var(--surface_container, #1f1f25) !important;
+        color: var(--on_surface, #e4e1e9) !important;
+        border: 1px solid var(--outline_variant, #46464f) !important;
+    }
+
+    input[type="submit"],
+    button[type="submit"] {
+        background-color: var(--primary, #bec2ff) !important;
+        color: var(--on_primary, #272b60) !important;
+        border-color: var(--primary, #bec2ff) !important;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--on_surface_variant, #c7c5d0) !important;
+        opacity: 1 !important;
+    }
+
+    /* Vote arrows get a palette tint; dimmed so scores stay readable */
+    .votelinks img,
+    .votelinks a {
+        color: var(--primary, #bec2ff);
+    }
+
+    /* Footer */
+    #footer,
+    .footer {
+        background-color: var(--surface_container_low, #1b1b21) !important;
+        color: var(--on_surface_variant, #c7c5d0) !important;
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    #footer a,
+    .footer a {
+        color: var(--primary, #bec2ff) !important;
+    }
+
+    hr {
+        border-color: var(--outline_variant, #46464f) !important;
+    }
+
+    ::selection {
+        background-color: var(--primary, #bec2ff);
+        color: var(--on_primary, #272b60);
+    }
+
+    * {
+        scrollbar-color: var(--outline_variant, #46464f) var(--surface, #131318);
+    }
+}

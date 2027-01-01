@@ -1,0 +1,13 @@
+[Unit]
+Description=Ensure Kitty Cache Directory in tmpfs
+Documentation=file:///home/dynarch/.config/kitty
+DefaultDependencies=no
+Before=basic.target default.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/mkdir -p %t/kitty
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,2 @@
+# DynArch
+Hyprland Dotfiles

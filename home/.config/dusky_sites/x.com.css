@@ -1,0 +1,310 @@
+@-moz-document domain("x.com"), domain("twitter.com") {
+    /* >>> dusky:picks - managed by the Visual Picker, one rule per line */
+    /* <<< dusky:picks */
+
+    /* ---- Native Firefox scrollbar ---- */
+    :root {
+        scrollbar-color: var(--outline_variant) var(--surface) !important;
+    }
+
+    /* ---- X 2026 design tokens ---- */
+    :root,
+    [data-theme],
+    .dark-theme,
+    .light-theme,
+    [style*="--x-"],
+    div[class*="--dm-bottom-inset"],
+    div[class*="-mb-(--x-bottom-bar-clearance)"],
+    div[class*="--x-page-height"] {
+        color-scheme: dark !important;
+
+        /* Surfaces */
+        --x-bg-primary: var(--surface) !important;
+        --x-bg-secondary: var(--surface_container_low) !important;
+        --x-bg-tertiary: var(--surface_container_high) !important;
+        --x-bg-quaternary: rgb(var(--on_surface_rgb) / 0.04) !important;
+        --x-bg-modal: var(--surface_container) !important;
+        --x-bg-sheets: var(--surface_container) !important;
+        --x-bg-inputs: rgb(var(--on_surface_rgb) / 0.08) !important;
+        --x-bg-info: var(--primary_container) !important;
+        --x-bg-success: var(--secondary_container) !important;
+        --x-bg-warning: var(--tertiary_container) !important;
+        --x-bg-destructive: var(--error_container) !important;
+        --x-bg-subscribe: color-mix(in srgb, var(--tertiary_container) 60%, var(--primary_container)) !important;
+
+        /* Foregrounds */
+        --x-fg-primary: var(--on_surface) !important;
+        --x-fg-secondary: var(--on_surface_variant) !important;
+        --x-fg-tertiary: var(--outline) !important;
+        --x-fg-inverted: var(--inverse_on_surface) !important;
+        --x-fg-brand: var(--primary) !important;
+        --x-fg-on-brand: var(--on_primary) !important;
+        --x-fg-on-color: var(--on_primary) !important;
+        --x-fg-success: var(--secondary) !important;
+        --x-fg-warning: var(--tertiary) !important;
+        --x-fg-destructive: var(--error) !important;
+        --x-fg-subscribe: var(--tertiary) !important;
+
+        /* Active 500-step accent anchors & brand helpers */
+        --x-blue-500: var(--primary) !important;
+        --x-blue-600: color-mix(in srgb, var(--primary) 88%, var(--surface)) !important;
+        --x-blue-700: color-mix(in srgb, var(--primary) 76%, var(--surface)) !important;
+        --x-purple-500: var(--primary) !important;
+        --x-green-500: var(--secondary) !important;
+        --x-magenta-500: var(--tertiary) !important;
+        --x-yellow-500: var(--tertiary) !important;
+        --x-orange-500: var(--tertiary) !important;
+        --x-plum-500: var(--tertiary) !important;
+        --x-red-500: var(--error) !important;
+        --x-brand-subtle: color-mix(in srgb, var(--primary) 14%, var(--surface)) !important;
+        --x-brand-wash: rgb(var(--primary_rgb) / 0.10) !important;
+
+        /* Buttons */
+        --x-btn-primary: var(--primary) !important;
+        --x-btn-primary-hover: color-mix(in srgb, var(--primary) 88%, var(--surface)) !important;
+        --x-btn-primary-pressed: color-mix(in srgb, var(--primary) 76%, var(--surface)) !important;
+        --x-btn-brand: var(--primary) !important;
+        --x-btn-brand-hover: color-mix(in srgb, var(--primary) 88%, var(--surface)) !important;
+        --x-btn-brand-pressed: color-mix(in srgb, var(--primary) 76%, var(--surface)) !important;
+        --x-btn-secondary: var(--surface_container) !important;
+        --x-btn-secondary-hover: var(--surface_container_high) !important;
+        --x-btn-secondary-pressed: var(--surface_container_highest) !important;
+        --x-btn-tertiary: rgb(var(--on_surface_rgb) / 0.10) !important;
+        --x-btn-tertiary-hover: rgb(var(--on_surface_rgb) / 0.15) !important;
+        --x-btn-tertiary-pressed: rgb(var(--on_surface_rgb) / 0.20) !important;
+        --x-btn-tertiary-opaque: color-mix(in srgb, var(--on_surface) 10%, var(--surface)) !important;
+        --x-btn-tertiary-opaque-hover: color-mix(in srgb, var(--on_surface) 15%, var(--surface)) !important;
+        --x-btn-tertiary-opaque-pressed: color-mix(in srgb, var(--on_surface) 20%, var(--surface)) !important;
+        --x-btn-ghost-hover: rgb(var(--on_surface_rgb) / 0.08) !important;
+        --x-btn-ghost-pressed: rgb(var(--on_surface_rgb) / 0.15) !important;
+        --x-btn-inverted: var(--surface) !important;
+        --x-btn-inverted-hover: rgb(var(--surface_rgb) / 0.90) !important;
+        --x-btn-inverted-pressed: rgb(var(--surface_rgb) / 0.80) !important;
+        --x-btn-destructive: var(--error) !important;
+        --x-btn-destructive-hover: color-mix(in srgb, var(--error) 88%, var(--surface)) !important;
+        --x-btn-destructive-pressed: color-mix(in srgb, var(--error) 76%, var(--surface)) !important;
+
+        /* Borders */
+        --x-border-normal: var(--outline_variant) !important;
+        --x-border-divider: var(--outline_variant) !important;
+        --x-border-elevated: rgb(var(--on_surface_rgb) / 0.25) !important;
+        --x-border-hover: var(--outline) !important;
+        --x-border-active: var(--primary) !important;
+        --x-border-media: rgb(var(--on_surface_rgb) / 0.06) !important;
+        --x-border-destructive: var(--error) !important;
+        --x-border-destructive-light: var(--error_container) !important;
+
+        /* Rings, hovers, overlays, tooltips, toasts & shadows */
+        --x-ring: var(--primary) !important;
+        --x-shadow-focus: 0 0 0 2px rgb(var(--primary_rgb) / 0.75) !important;
+        --x-shadow-focus-destructive: 0 0 0 2px rgb(var(--error_rgb) / 0.75) !important;
+        --x-hover-faint: rgb(var(--on_surface_rgb) / 0.04) !important;
+        --x-hover-subtle: rgb(var(--on_surface_rgb) / 0.08) !important;
+        --x-skeleton-shimmer: rgb(var(--on_surface_rgb) / 0.06) !important;
+        --x-segmented-control-thumb: var(--surface_container_highest) !important;
+        --x-tooltip-bg: var(--inverse_surface) !important;
+        --x-tooltip-fg: var(--inverse_on_surface) !important;
+        --x-toast-bg: rgb(var(--surface_container_high_rgb) / 0.92) !important;
+        --x-overlay-normal: rgb(var(--scrim_rgb) / 0.40) !important;
+        --x-overlay-strong: rgb(var(--scrim_rgb) / 0.80) !important;
+        --x-shadow-sm: 0 1px 2px rgb(var(--shadow_rgb) / 0.10) !important;
+        --x-shadow-md: 0 4px 12px rgb(var(--shadow_rgb) / 0.15) !important;
+        --x-shadow-lg: 0 8px 24px rgb(var(--shadow_rgb) / 0.20) !important;
+        --x-shadow-popup: 0 4px 20px rgb(var(--shadow_rgb) / 0.40) !important;
+        --x-shadow-toast: 0 8px 32px rgb(var(--shadow_rgb) / 0.35) !important;
+
+        /* Neutral ladder (strictly monotonic) */
+        --x-white: var(--on_surface) !important;
+        --x-neutral-000: color-mix(in srgb, var(--on_surface) 84%, var(--on_surface_variant)) !important;
+        --x-neutral-050: color-mix(in srgb, var(--on_surface) 68%, var(--on_surface_variant)) !important;
+        --x-neutral-100: color-mix(in srgb, var(--on_surface) 50%, var(--on_surface_variant)) !important;
+        --x-neutral-200: color-mix(in srgb, var(--on_surface) 32%, var(--on_surface_variant)) !important;
+        --x-neutral-300: color-mix(in srgb, var(--on_surface) 16%, var(--on_surface_variant)) !important;
+        --x-neutral-400: var(--on_surface_variant) !important;
+        --x-neutral-500: var(--outline) !important;
+        --x-neutral-600: color-mix(in srgb, var(--outline) 50%, var(--outline_variant)) !important;
+        --x-neutral-700: var(--outline_variant) !important;
+        --x-neutral-800: var(--surface_container_highest) !important;
+        --x-neutral-900: var(--surface_container_high) !important;
+        --x-neutral-1000: var(--surface_container_low) !important;
+        --x-neutral-1100: var(--surface) !important;
+        --x-black: var(--surface) !important;
+
+        /* Foreground alpha ramp */
+        --x-fg-alpha-00: transparent !important;
+        --x-fg-alpha-01: rgb(var(--on_surface_rgb) / 0.01) !important;
+        --x-fg-alpha-02: rgb(var(--on_surface_rgb) / 0.02) !important;
+        --x-fg-alpha-03: rgb(var(--on_surface_rgb) / 0.03) !important;
+        --x-fg-alpha-04: rgb(var(--on_surface_rgb) / 0.04) !important;
+        --x-fg-alpha-05: rgb(var(--on_surface_rgb) / 0.05) !important;
+        --x-fg-alpha-06: rgb(var(--on_surface_rgb) / 0.06) !important;
+        --x-fg-alpha-07: rgb(var(--on_surface_rgb) / 0.07) !important;
+        --x-fg-alpha-08: rgb(var(--on_surface_rgb) / 0.08) !important;
+        --x-fg-alpha-09: rgb(var(--on_surface_rgb) / 0.09) !important;
+        --x-fg-alpha-10: rgb(var(--on_surface_rgb) / 0.10) !important;
+        --x-fg-alpha-15: rgb(var(--on_surface_rgb) / 0.15) !important;
+        --x-fg-alpha-20: rgb(var(--on_surface_rgb) / 0.20) !important;
+        --x-fg-alpha-30: rgb(var(--on_surface_rgb) / 0.30) !important;
+        --x-fg-alpha-40: rgb(var(--on_surface_rgb) / 0.40) !important;
+        --x-fg-alpha-50: rgb(var(--on_surface_rgb) / 0.50) !important;
+        --x-fg-alpha-60: rgb(var(--on_surface_rgb) / 0.60) !important;
+        --x-fg-alpha-70: rgb(var(--on_surface_rgb) / 0.70) !important;
+        --x-fg-alpha-80: rgb(var(--on_surface_rgb) / 0.80) !important;
+        --x-fg-alpha-85: rgb(var(--on_surface_rgb) / 0.85) !important;
+        --x-fg-alpha-90: rgb(var(--on_surface_rgb) / 0.90) !important;
+        --x-fg-alpha-95: rgb(var(--on_surface_rgb) / 0.95) !important;
+        --x-fg-alpha-100: var(--on_surface) !important;
+
+        /* Background alpha ramp */
+        --x-bg-alpha-00: transparent !important;
+        --x-bg-alpha-01: rgb(var(--surface_rgb) / 0.01) !important;
+        --x-bg-alpha-02: rgb(var(--surface_rgb) / 0.02) !important;
+        --x-bg-alpha-03: rgb(var(--surface_rgb) / 0.03) !important;
+        --x-bg-alpha-04: rgb(var(--surface_rgb) / 0.04) !important;
+        --x-bg-alpha-05: rgb(var(--surface_rgb) / 0.05) !important;
+        --x-bg-alpha-06: rgb(var(--surface_rgb) / 0.06) !important;
+        --x-bg-alpha-07: rgb(var(--surface_rgb) / 0.07) !important;
+        --x-bg-alpha-08: rgb(var(--surface_rgb) / 0.08) !important;
+        --x-bg-alpha-09: rgb(var(--surface_rgb) / 0.09) !important;
+        --x-bg-alpha-10: rgb(var(--surface_rgb) / 0.10) !important;
+        --x-bg-alpha-15: rgb(var(--surface_rgb) / 0.15) !important;
+        --x-bg-alpha-20: rgb(var(--surface_rgb) / 0.20) !important;
+        --x-bg-alpha-30: rgb(var(--surface_rgb) / 0.30) !important;
+        --x-bg-alpha-40: rgb(var(--surface_rgb) / 0.40) !important;
+        --x-bg-alpha-50: rgb(var(--surface_rgb) / 0.50) !important;
+        --x-bg-alpha-60: rgb(var(--surface_rgb) / 0.60) !important;
+        --x-bg-alpha-70: rgb(var(--surface_rgb) / 0.70) !important;
+        --x-bg-alpha-80: rgb(var(--surface_rgb) / 0.80) !important;
+        --x-bg-alpha-85: rgb(var(--surface_rgb) / 0.85) !important;
+        --x-bg-alpha-90: rgb(var(--surface_rgb) / 0.90) !important;
+        --x-bg-alpha-95: rgb(var(--surface_rgb) / 0.95) !important;
+        --x-bg-alpha-100: var(--surface) !important;
+
+        /* White alpha ramp */
+        --x-white-00: transparent !important;
+        --x-white-01: rgb(var(--on_surface_rgb) / 0.01) !important;
+        --x-white-02: rgb(var(--on_surface_rgb) / 0.02) !important;
+        --x-white-03: rgb(var(--on_surface_rgb) / 0.03) !important;
+        --x-white-04: rgb(var(--on_surface_rgb) / 0.04) !important;
+        --x-white-05: rgb(var(--on_surface_rgb) / 0.05) !important;
+        --x-white-06: rgb(var(--on_surface_rgb) / 0.06) !important;
+        --x-white-07: rgb(var(--on_surface_rgb) / 0.07) !important;
+        --x-white-08: rgb(var(--on_surface_rgb) / 0.08) !important;
+        --x-white-09: rgb(var(--on_surface_rgb) / 0.09) !important;
+        --x-white-10: rgb(var(--on_surface_rgb) / 0.10) !important;
+        --x-white-15: rgb(var(--on_surface_rgb) / 0.15) !important;
+        --x-white-20: rgb(var(--on_surface_rgb) / 0.20) !important;
+        --x-white-30: rgb(var(--on_surface_rgb) / 0.30) !important;
+        --x-white-40: rgb(var(--on_surface_rgb) / 0.40) !important;
+        --x-white-50: rgb(var(--on_surface_rgb) / 0.50) !important;
+        --x-white-60: rgb(var(--on_surface_rgb) / 0.60) !important;
+        --x-white-70: rgb(var(--on_surface_rgb) / 0.70) !important;
+        --x-white-80: rgb(var(--on_surface_rgb) / 0.80) !important;
+        --x-white-85: rgb(var(--on_surface_rgb) / 0.85) !important;
+        --x-white-90: rgb(var(--on_surface_rgb) / 0.90) !important;
+        --x-white-95: rgb(var(--on_surface_rgb) / 0.95) !important;
+
+        /* Black alpha ramp */
+        --x-black-00: transparent !important;
+        --x-black-01: rgb(var(--surface_rgb) / 0.01) !important;
+        --x-black-02: rgb(var(--surface_rgb) / 0.02) !important;
+        --x-black-03: rgb(var(--surface_rgb) / 0.03) !important;
+        --x-black-04: rgb(var(--surface_rgb) / 0.04) !important;
+        --x-black-05: rgb(var(--surface_rgb) / 0.05) !important;
+        --x-black-06: rgb(var(--surface_rgb) / 0.06) !important;
+        --x-black-07: rgb(var(--surface_rgb) / 0.07) !important;
+        --x-black-08: rgb(var(--surface_rgb) / 0.08) !important;
+        --x-black-09: rgb(var(--surface_rgb) / 0.09) !important;
+        --x-black-10: rgb(var(--surface_rgb) / 0.10) !important;
+        --x-black-15: rgb(var(--surface_rgb) / 0.15) !important;
+        --x-black-20: rgb(var(--surface_rgb) / 0.20) !important;
+        --x-black-30: rgb(var(--surface_rgb) / 0.30) !important;
+        --x-black-40: rgb(var(--surface_rgb) / 0.40) !important;
+        --x-black-50: rgb(var(--surface_rgb) / 0.50) !important;
+        --x-black-60: rgb(var(--surface_rgb) / 0.60) !important;
+        --x-black-70: rgb(var(--surface_rgb) / 0.70) !important;
+        --x-black-80: rgb(var(--surface_rgb) / 0.80) !important;
+        --x-black-85: rgb(var(--surface_rgb) / 0.85) !important;
+        --x-black-90: rgb(var(--surface_rgb) / 0.90) !important;
+        --x-black-95: rgb(var(--surface_rgb) / 0.95) !important;
+    }
+
+    /* ---- Root canvas fallback ---- */
+    html,
+    body {
+        background-color: var(--surface) !important;
+        color: var(--on_surface) !important;
+    }
+
+    /* ---- Jetfuel login flow (verified non-token surfaces) ---- */
+    .jetfuel-style-root {
+        --jf-bg-color: var(--surface) !important;
+        --jf-text-color: var(--on_surface) !important;
+    }
+
+    .jetfuel-style-root form div.jf-element.flex:has(> div.jf-element.flex > div.jf-element.text-text),
+    .jetfuel-style-root .jf-gsi-face {
+        background-color: var(--surface_container_high) !important;
+        color: var(--on_surface) !important;
+        border-color: var(--outline_variant) !important;
+    }
+
+    .jetfuel-style-root form div.jf-element.flex:has(> div.jf-element.flex > div.jf-element.text-text) span.jf-element,
+    .jetfuel-style-root form div.jf-element.flex:has(> div.jf-element.flex > div.jf-element.text-text) .text-text,
+    .jetfuel-style-root form div.jf-element.flex:has(> div.jf-element.flex > div.jf-element.text-text) p.jf-element,
+    .jetfuel-style-root .jf-gsi-face span.jf-element {
+        color: var(--on_surface) !important;
+    }
+
+    .jetfuel-style-root label.jf-float-wrapper,
+    .jetfuel-style-root label.jf-element:has(input.jf-float-input) {
+        background-color: var(--surface_container_low) !important;
+        border-color: var(--outline_variant) !important;
+    }
+
+    .jetfuel-style-root label.jf-float-wrapper:focus-within,
+    .jetfuel-style-root label.jf-element:has(input.jf-float-input):focus-within {
+        border-color: var(--primary) !important;
+    }
+
+    .jetfuel-style-root .jf-float-label {
+        color: var(--on_surface_variant) !important;
+    }
+
+    .jetfuel-style-root label.jf-float-wrapper:focus-within .jf-float-label,
+    .jetfuel-style-root label.jf-element:has(input.jf-float-input):focus-within .jf-float-label {
+        color: var(--primary) !important;
+    }
+
+    .jetfuel-style-root input.jf-float-input {
+        background-color: transparent !important;
+        color: var(--on_surface) !important;
+    }
+
+    .jetfuel-style-root a.jf-element {
+        color: var(--primary) !important;
+    }
+
+    /* Poll fill overlay: darken light primary fill so overlay text stays readable */
+    div[class*="--poll-choice-share"] {
+        background-color: var(--primary_container) !important;
+    }
+
+    div[class*="--poll-choice-share"] div {
+        background-color: var(--primary_container) !important;
+    }
+
+    div[class*="--poll-choice-share"] * {
+        color: var(--on_surface) !important;
+    }
+
+    /* Toast: dark surface with light text */
+    [class*="--x-toast-bg"] {
+        background-color: var(--surface_container_highest) !important;
+        color: var(--on_surface) !important;
+    }
+
+    [class*="--x-toast-bg"] * {
+        color: var(--on_surface) !important;
+    }
+}

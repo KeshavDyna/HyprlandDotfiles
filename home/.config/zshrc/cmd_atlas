@@ -1,0 +1,213 @@
+# =============================================================================
+# Dusky Command Atlas — builtin environment ledger + fzf router
+#
+#   atlas | cmd_atlas   interactive fuzzy index of the live shell environment
+#   The selection is injected into the ZLE buffer with `print -z`.
+#
+#   Requires zsh 5.9+ and the ISO baseline of fzf >= 0.74.4.
+#   External commands: one fzf invocation per selection.
+#   Locale: untouched — fzf needs the user's UTF-8 LC_CTYPE to measure the
+#   widths of │, ❯, ✔ and the Nerd-Font label glyph correctly.
+#
+#   Any module may register documentation at any time:
+#       ZSH_DOCS[myfunc]='what it does'
+#   `+=` below means a re-source never destroys sibling registrations.
+# =============================================================================
+
+typeset -gA ZSH_DOCS
+
+ZSH_DOCS+=(
+    # --- DUSKY CUSTOM TOOLS ---
+    "atlas"               "Interactive fuzzy-finder for environment functions and aliases."
+    "cmd_atlas"           "Command Atlas engine behind the 'atlas' alias."
+    "batstat"             "Zero-fork battery monitor with live TUI."
+    "mon_info"            "Mathematical aspect ratio and display info renderer."
+    "pkg"                 "Advanced pacman/expac package querying tool."
+    "res_mon"             "Live system resource monitor."
+
+    # --- VIRTUALIZATION & KVM ---
+    "win"                 "Windows 10 KVM orchestrator with Looking Glass integration."
+    "nvidia_bind"         "Binds Nvidia GPU to the VFIO driver for VM passthrough."
+    "nvidia_unbind"       "Unbinds Nvidia GPU from the VFIO driver to restore host access."
+
+    # --- DUSKY DOTFILES MANAGEMENT ---
+    "git_dusky"           "Core git wrapper locked to the bare repository."
+    "git_dusky_add_list"  "Stages specific tracked files from the .git_dusky_list payload."
+    "git_dusky_restore"   "Destructive hard reset to revert all local dotfile changes."
+    "git_dusky_push"      "Stage, commit and push a single file into the bare dotfiles repo."
+    "gitdelta"            "Stages list files and computes the repository diff against HEAD."
+    "lazygit_dusky"       "Launches Lazygit scoped to the Dusky bare repository."
+    "dusky"               "Dusky dotfiles manager dashboard."
+
+    # --- DIFF ENGINE ---
+    "d"                   "NeoDiff proxy: diff files, or a file against its Neovim undo state."
+    "di"                  "Interactive fzf picker over the NeoDiff history."
+
+    # --- NAVIGATION ---
+    "z"                   "Jump to the best-scored directory (zoxide frecency)."
+    "zi"                  "Interactive zoxide jump through fzf."
+
+    # --- DEVELOPMENT & EXECUTION ---
+    "logs_old"            "Advanced execution wrapper for robust script testing and tracing."
+    "llm"                 "Dynamically launches the latest LM Studio AppImage build."
+    "mkcd"                "Creates a new directory and immediately shifts the working path into it."
+
+    # --- ENVIRONMENT UTILITIES ---
+    "waydroid_bind"       "Remounts Waydroid pictures directory to ZRAM."
+    "wthr"                "Fetches current weather via wttr.in (optional -s flag for terse)."
+
+    # --- STANDARD GNU COREUTILS & NAVIGATION ---
+    "ls"                  "List directory contents (often overridden by exa/eza)."
+    "ll"                  "List directory contents in long format."
+    "la"                  "List all files, including hidden dotfiles."
+    "lsa"                 "List all files in long format."
+    "grep"                "Search text using regular expressions (with color)."
+    "egrep"               "Search text using extended regular expressions."
+    "fgrep"               "Search text using fixed strings."
+    "cp"                  "Copy files and directories (interactive mode)."
+    "mv"                  "Move or rename files and directories (interactive mode)."
+    "rm"                  "Remove files or directories (interactive mode)."
+    "cat"                 "Concatenate and print files (often overridden by bat)."
+
+    # --- ARCH LINUX / PACMAN / SYSTEM ---
+    "pacman"              "Arch Linux package manager."
+    "yay"                 "AUR helper and pacman wrapper."
+    "paru"                "Feature-packed AUR helper."
+    "update"              "System update alias."
+    "sysctl"              "Kernel parameter configuration."
+    "systemctl"           "Control the systemd system and service manager."
+    "journalctl"          "Query the systemd journal."
+)
+
+# -----------------------------------------------------------------------------
+# The atlas
+# -----------------------------------------------------------------------------
+function cmd_atlas() {
+    emulate -L zsh
+    setopt extendedglob
+
+    if ! zmodload zsh/parameter 2>/dev/null; then
+        print -ru2 -- 'atlas: zsh/parameter is unavailable — cannot enumerate the environment.'
+        return 1
+    fi
+    if (( ! $+commands[fzf] )); then
+        print -ru2 -- 'atlas: fzf is not installed (pacman -S fzf)'
+        return 1
+    fi
+
+    local -a names kinds rows opts
+    local name display desc k choice header
+    local -i i width pad=7 hpad=0 rc=0
+    local TAB=$'\t' R=$'\e[0m' DIM=$'\e[38;5;242m' BOLD=$'\e[1;37m' TXT=$'\e[38;5;250m'
+    local -A col=(
+        'Alias' $'\e[38;5;114m'
+        'Glob ' $'\e[38;5;180m'
+        'Sufx ' $'\e[38;5;176m'
+        'Func ' $'\e[1;38;5;39m'
+    )
+
+    # --- ledger: aliases are STRICT (documented entries only) -----------------
+    for name in "${(@ok)aliases}"; do
+        [[ -n ${ZSH_DOCS[$name]+x} ]] || continue
+        names+=( "$name" ); kinds+=( 'Alias' )
+    done
+    for name in "${(@ok)galiases}"; do
+        [[ -n ${ZSH_DOCS[$name]+x} ]] || continue
+        names+=( "$name" ); kinds+=( 'Glob ' )
+    done
+    for name in "${(@ok)saliases}"; do
+        [[ -n ${ZSH_DOCS[$name]+x} ]] || continue
+        names+=( "$name" ); kinds+=( 'Sufx ' )
+    done
+
+    # --- ledger: functions, documented OR public ------------------------------
+    for name in "${(@ok)functions}"; do
+        if [[ -z ${ZSH_DOCS[$name]+x} ]]; then
+            [[ $name == [_.+]* ]] && continue
+            [[ $name == (*:zle-*|*zle-*|*-widget|TRAP*|*precmd*|*preexec*|azhw:*|prompt_*) ]] && continue
+            [[ $name == (chpwd|periodic|zshaddhistory|zshexit|is-at-least|add-zsh-hook|edit-command-line|compaudit|compdef|compdump|compinit|compinstall) ]] && continue
+        fi
+        names+=( "$name" ); kinds+=( 'Func ' )
+    done
+
+    if (( ! $#names )); then
+        print -ru2 -- 'atlas: nothing to display (ZSH_DOCS is empty and no public functions exist).'
+        return 1
+    fi
+
+    for name in "${names[@]}"; do
+        display=${(V)name}
+        width=${(m)#display}
+        (( width > pad )) && pad=$width
+    done
+    (( hpad = pad - 7 ))
+
+    # Numeric identities keep names independent of fzf field/line parsing.
+    # Preserve each category when an alias and function share a name.
+    for (( i=1; i <= $#names; ++i )); do
+        name=$names[i]
+        display=${(V)name}
+        k=$kinds[i]
+        desc=${ZSH_DOCS[$name]:-'— no description registered —'}
+        desc=${desc//[$'\t\n\r']/ }
+        desc=${(V)desc}
+        rows+=( "${i}${TAB}${DIM}[${R}${col[$k]}${k}${R}${DIM}]${R}  ${BOLD}${(mr:pad:)display}${R}  ${DIM}│${R}  ${TXT}${desc}${R}" )
+    done
+
+    header="   TYPE  COMMAND${(l:hpad:):-}  │  DESCRIPTION"
+    opts=(
+        --ansi
+        --delimiter=$TAB
+        --with-nth='2..'
+        --accept-nth=1
+        --highlight-line
+        --ghost='Filter command atlas...'
+        --prompt="   Search ❯ "
+        --pointer='❯ '
+        --marker='✔ '
+        --layout=reverse
+        --border=rounded
+        --border-label=' 󰘳 Dusky Command Atlas '
+        --border-label-pos=3
+        --padding=1,2
+        --margin=2%,5%
+        --info=inline-right
+        --header=$header
+        --header-first
+        --tiebreak=begin,index
+        --color="${DUSKY_FZF_COLORS:-bg+:#1e1e2e,bg:#11111b,fg:#cdd6f4}"
+    )
+
+    # This picker owns its output protocol; global fzf defaults may enable
+    # --multi, --print-query, --expect, or a different record separator.
+    choice=$(print -rl -- "${rows[@]}" |
+        FZF_DEFAULT_OPTS= FZF_DEFAULT_OPTS_FILE= command fzf "${opts[@]}")
+    rc=$?
+    case $rc in
+        0)      ;;
+        1|130)  return 0 ;;                       # no match / aborted
+        *)      print -ru2 -- "atlas: fzf exited $rc"
+                return $rc ;;
+    esac
+
+    if [[ $choice != <1-> ]] || (( choice > $#names )); then
+        print -ru2 -- 'atlas: fzf returned an invalid selection.'
+        return 1
+    fi
+    name=$names[choice]
+    if [[ $kinds[choice] == 'Func ' ]]; then
+        # Functions need one literal command word. Quote alias collisions and
+        # reserved words too, so the selected function actually gets invoked.
+        if (( $+aliases[$name] || $+galiases[$name] || ${reswords[(Ie)$name]} )); then
+            choice=${(qq)name}
+        else
+            choice=${(q)name}
+        fi
+    else
+        # Quoting an alias token would suppress its expansion.
+        choice=$name
+    fi
+    print -rz -- "$choice"
+}
+
+alias atlas='cmd_atlas'

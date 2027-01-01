@@ -1,0 +1,84 @@
+[global]
+    # Monitor and placement
+    monitor = 0
+    follow = keyboard
+    origin = bottom-center
+    offset = (0, 40)
+    width = 350
+    height = (0, 300)
+    notification_limit = 5
+
+    # Appearance
+    corner_radius = 10
+    corners = all
+    frame_width = 1
+    frame_color = "#383842"
+    gap_size = 8
+    separator_height = 0
+    padding = 14
+    horizontal_padding = 14
+    text_icon_padding = 12
+
+    # Typography
+    font = Adwaita Sans 11
+    line_height = 3
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    vertical_alignment = center
+    ellipsize = middle
+    word_wrap = yes
+
+    # Icons
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 48
+    icon_corner_radius = 8
+
+    # Progress bar
+    progress_bar = true
+    progress_bar_height = 6
+    progress_bar_frame_width = 0
+    progress_bar_min_width = 150
+    progress_bar_max_width = 300
+    progress_bar_corner_radius = 3
+    highlight = "#e6e6ed"
+
+    # Notification behaviour
+    sort = yes
+    indicate_hidden = yes
+    idle_threshold = 0
+    stack_duplicates = true
+    hide_duplicate_count = true
+    show_age_threshold = -1
+
+    # History
+    sticky_history = yes
+    history_length = 30
+
+    # Wayland
+    force_xwayland = false
+    layer = overlay
+
+    # Mouse controls
+    mouse_left_click = close_current
+    mouse_middle_click = do_action
+    mouse_right_click = close_all
+
+[urgency_low]
+    background = "#141418"
+    foreground = "#888891"
+    frame_color = "#383842"
+    timeout = 3
+
+[urgency_normal]
+    background = "#141418"
+    foreground = "#e6e6ed"
+    frame_color = "#383842"
+    timeout = 5
+
+[urgency_critical]
+    background = "#141418"
+    foreground = "#e6e6ed"
+    frame_color = "#bb2828"
+    timeout = 0

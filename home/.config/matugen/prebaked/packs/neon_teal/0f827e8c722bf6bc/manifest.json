@@ -1,0 +1,184 @@
+{
+  "format_version": 2,
+  "id": "neon_teal",
+  "label": "Neon Teal",
+  "hex": "#00FFD5",
+  "bg_hex": "#002d26",
+  "mode": "dark",
+  "scheme": "scheme-fidelity",
+  "input_fingerprint": "0f827e8c722bf6bc",
+  "source_render_digest": "de47aa3d77214fcf222e03f256d9d5ee854d8b7d0e5d7e98ee40c31613b43de9",
+  "built_at_ns": 1797151066883213972,
+  "matugen_version": "4.2.0",
+  "tool_signature": {
+    "path": "/usr/bin/matugen",
+    "version": "4.2.0",
+    "device": 32,
+    "inode": 205604,
+    "size": 11945640,
+    "mtime_ns": 1787033526000000000,
+    "ctime_ns": 1795387713154581972
+  },
+  "outputs": [
+    {
+      "path": "generated/btop-colors.theme",
+      "size": 2202,
+      "sha256": "c886d0705a73e77f00e242f7863abfbf54303f2f0f76b4da7bd709f9e868c88f"
+    },
+    {
+      "path": "generated/cava-colors.ini",
+      "size": 423,
+      "sha256": "da7726f8cadf1925807c28bd016f7e9b68420d8abb8dae06c825bea2a721aa8b"
+    },
+    {
+      "path": "generated/dusky.json",
+      "size": 598,
+      "sha256": "f7384bddd6e3ce3ee9b2074de9ba7f3cbe73812184fbcd712551068bdb4daba7"
+    },
+    {
+      "path": "generated/dusky_cursor.env",
+      "size": 530,
+      "sha256": "34eeed2375d3d4ac2198026db454aadeaf03ee2d9dfe0f8bb7c554ebd9524434"
+    },
+    {
+      "path": "generated/dusky_sites.css",
+      "size": 5364,
+      "sha256": "4f4d81fa1b42df69779746fd8c6e53e73b7ee741be4f685c5eb89a38c9c293e4"
+    },
+    {
+      "path": "generated/dusky_visualizer_colors.json",
+      "size": 140,
+      "sha256": "552bca197a014f8ba9bf428b0be4f2e2bc62b7443c48ba03ea533aa1e4dca29e"
+    },
+    {
+      "path": "generated/fastfetch.jsonc",
+      "size": 4183,
+      "sha256": "62a779fba25184f3d2ecfab46f4497e8ad9a75a7ceeb4b0c22d3b1c3ac12f43f"
+    },
+    {
+      "path": "generated/foot-colors.ini",
+      "size": 1148,
+      "sha256": "b9632aa249229a26b40a7543f4c0f25dbc4e3d729e2dcf36de4978426649d3a0"
+    },
+    {
+      "path": "generated/gtk-3.css",
+      "size": 7038,
+      "sha256": "9cb4afd8c37c4270b01cca9ed29b7fc26a589957a007a91d6b3f1bc2b4e43e10"
+    },
+    {
+      "path": "generated/gtk-4.css",
+      "size": 12280,
+      "sha256": "21f651a988947654b6d3a0b202aa88e6e3cddeb6ea52e7810642d3a313a0631b"
+    },
+    {
+      "path": "generated/gtksourceview.xml",
+      "size": 7388,
+      "sha256": "9051f1a88d913e8197cb202f49d043fd69705bdcf93378e3f266008c06035c85"
+    },
+    {
+      "path": "generated/hyprland-colors.lua",
+      "size": 1838,
+      "sha256": "29b716b1446f02e2b48163bfc577226d97529dc39f85589db4a87f73db65b6b2"
+    },
+    {
+      "path": "generated/hyprlock-colors.conf",
+      "size": 885,
+      "sha256": "7d5f9d43091637bc0bed3f6c9e261f64237a54202d92858b45db7980268095ac"
+    },
+    {
+      "path": "generated/kdeglobals",
+      "size": 3208,
+      "sha256": "9a12d770f642fb749ce1c2b0f5bbee26055b24a575ca48e920edbaed6b3498b1"
+    },
+    {
+      "path": "generated/kitty-colors.conf",
+      "size": 552,
+      "sha256": "4f50629bf7697276d162828359713445f59a80c13a4322c3ed8cab6465775514"
+    },
+    {
+      "path": "generated/kvantum-matugen.kvconfig",
+      "size": 10773,
+      "sha256": "919120dab87a24a2d2df55afeaae8b7ba0ca857c04c5cfe5d6013cd4526b3b94"
+    },
+    {
+      "path": "generated/kvantum-matugen.svg",
+      "size": 161914,
+      "sha256": "c630ec35f8dcb5b827da3fe6d7778008bfde75cd3a19af146c54e5d5ff33ad99"
+    },
+    {
+      "path": "generated/luciole-colors.toml",
+      "size": 2297,
+      "sha256": "431aeb79be3ec52dca4c0f8d4b0f7e457caba6f62a7c27ccee9d08f5bc908c24"
+    },
+    {
+      "path": "generated/mako-colors.ini",
+      "size": 35706,
+      "sha256": "318aef2c4eec3a7b3fc0477ce61914b3f5c44f5a85df846a8a186cbea6292d2f"
+    },
+    {
+      "path": "generated/mpv.json",
+      "size": 387,
+      "sha256": "d77717c035f17d3f8b307f803044d246217e10a1127a8e0072af474ed1b1ef76"
+    },
+    {
+      "path": "generated/neovim-colors.lua",
+      "size": 3925,
+      "sha256": "040c0bedd58cf48c5d512fa904d1498c59666749325c2c6963ac52766b2e2557"
+    },
+    {
+      "path": "generated/qt5ct-colors.conf",
+      "size": 799,
+      "sha256": "c984a6ac20514e8deeaa4ce00960c6daece7f1a7f888b4447cd37366bfcde000"
+    },
+    {
+      "path": "generated/qt6ct-colors.conf",
+      "size": 799,
+      "sha256": "c984a6ac20514e8deeaa4ce00960c6daece7f1a7f888b4447cd37366bfcde000"
+    },
+    {
+      "path": "generated/rofi-colors.rasi",
+      "size": 1391,
+      "sha256": "1bd48adbbc1099d1378381900714489c487b7fbf83dcf80258ed62be7232cd47"
+    },
+    {
+      "path": "generated/spotify-colors.ini",
+      "size": 1280,
+      "sha256": "95b8292538054b1560d973a8092fa3e6fd18d16adc592b0d6891d07a69a21a0b"
+    },
+    {
+      "path": "generated/theme-notify.sh",
+      "size": 558,
+      "sha256": "e6f27c2fd7367c1de4c0231a1040f80257e9b0fc95fd4394fbea5597fff6e522"
+    },
+    {
+      "path": "generated/waybar-colors.css",
+      "size": 2249,
+      "sha256": "22293a6665486b3abc67cbfc71e05b15b089c1e601ba7ae0de6f19e87815f1bc"
+    },
+    {
+      "path": "generated/wlogout-colors.css",
+      "size": 2249,
+      "sha256": "22293a6665486b3abc67cbfc71e05b15b089c1e601ba7ae0de6f19e87815f1bc"
+    },
+    {
+      "path": "generated/yazi-theme.toml",
+      "size": 3622,
+      "sha256": "a7d5aa2ddbb0063837721bac2d6ac6fc0d01bb1318ebcc2d957aee97206e68f3"
+    },
+    {
+      "path": "generated/zathura-colors",
+      "size": 1670,
+      "sha256": "1c2554e4a269e496ed076f5cdaf465b5cf3f23477ea10f9c99fba4768797cc72"
+    },
+    {
+      "path": "generated/zellij.kdl",
+      "size": 3721,
+      "sha256": "7d206f0485bf09b7bcb8ed24f790e8f6b07726a029aed96f0871dedb03bc0ce5"
+    },
+    {
+      "path": "palette.json",
+      "size": 18125,
+      "sha256": "612980aa932eda062b4bc2405393b719e6177bc33cc9168e6288cc672ee42bfa"
+    }
+  ]
+}

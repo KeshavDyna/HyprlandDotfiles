@@ -1,0 +1,14 @@
+schema_version = 1
+
+[browser]
+chooser_list_icon_size = 64
+directories_first = true
+grid_icon_size = 160
+group_by = "none"
+hidden_last = false
+list_icon_size = 64
+show_hidden = false
+show_preview = false
+sort_by = "type"
+sort_descending = true
+view_mode = "grid"

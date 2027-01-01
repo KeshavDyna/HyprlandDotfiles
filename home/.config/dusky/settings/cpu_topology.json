@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "cpu_model": "AMD Ryzen 5 5500",
+  "total_cores": 12,
+  "p_cores": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "e_cores": [],
+  "locked_cores": [
+    0
+  ]
+}

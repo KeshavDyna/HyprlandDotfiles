@@ -1,0 +1,141 @@
+# ==============================================================================
+# Escape the Backrooms Profile
+# ==============================================================================
+# Engine: Unreal Engine 4.27 (Windows x64) via Wine + DXVK (D3D11 -> Vulkan)
+# Target: EscapeTheBackrooms/Binaries/Win64/Backrooms-Win64-Shipping.exe
+#
+# Notes:
+#   - Loose 27 GiB install (single WindowsNoEditor.pak); no DwarFS/overlay layer.
+#   - Launch the Shipping binary directly. Backrooms.exe is only the UE4
+#     BootstrapPackagedGame launcher and exits after spawning the real process.
+#   - The bundled BetGame.exe + BET/Binaries/Win64/OnlineFix64.dll is a crack for
+#     "Backrooms: Escape Together" (AppID 2141730), not this game (AppID
+#     1943950), so it is intentionally not used here. The game launches offline
+#     from the Shipping binary; use a matching Steam/OnlineFix setup for co-op.
+#   - wine_binary points at GE-Proton 11-6 because no system Wine is installed.
+#     Swap it back to "wine" if Wine-Staging is installed later.
+#   - GE-Proton's Wine ships its d3dcompiler_43/47 and wined3d builtins linked
+#     against libvkd3d-*.dll. A prefix created by wineboot alone does NOT get
+#     those three DLLs, so the exe dies at load with:
+#         Library libvkd3d-1.dll ... not found -> status c0000135
+#     Fix: the pre_launch hook below re-copies the three DLLs into system32 and
+#     syswow64 from the newest installed GE-Proton build whenever they are
+#     missing. It is idempotent and safe if the prefix does not exist yet.
+# ==============================================================================
+
+extends = "base_wine_dxvk"
+
+[meta]
+id          = "escape_the_backrooms"
+name        = "Escape the Backrooms"
+version     = "1.0"
+icon        = "applications-games"
+developer   = "Fancy Games / Blackbird Interactive"
+genre       = "Horror / Co-op / Exploration"
+description = "1-4 player co-op horror exploration through 30+ liminal Backrooms levels. Evade entities, manage sanity and find the exit with your team."
+
+[paths]
+game_dir    = "/mnt/media/games/good_quality/Escape the Backrooms"
+executable  = "EscapeTheBackrooms/Binaries/Win64/Backrooms-Win64-Shipping.exe"
+working_dir = ""                              # Empty = executable parent directory
+arguments   = ["-dx11"]                       # Force the DXVK-backed D3D11 renderer
+
+[runtime]
+type = "wine"
+
+[runtime.wine]
+wine_binary         = "~/.local/share/Steam/compatibilitytools.d/GE-Proton11-6-x86_64/files/bin/wine"
+prefix_dir          = "$XDG_DATA_HOME/wineprefixes/escape_the_backrooms"
+arch                = "win64"
+sync_mode           = "auto"                  # ntsync -> fsync -> esync
+debug               = "-all"
+large_address_aware = true
+dxvk                = true
+vkd3d               = true
+dxvk_nvapi          = false
+disable_menubuilder = true
+hide_wine           = false
+reprovision         = false
+redistributables    = []                      # Wine supplies the VC runtime builtins
+winetricks          = []
+
+[graphics]
+# "discrete" = RTX 3050 Ti Mobile via PRIME render offload.
+# For the Iris Xe iGPU (saves battery) use:
+#   gpu = "integrated"        (resolves to 0000:00:02.0 i915)
+#   vulkan_icd = "auto"       (then resolves to libvulkan_intel.so)
+# No other key needs changing; the runner sets DRI_PRIME / hides the dGPU itself.
+# MangoHud, lobby/character-select scene, 1920x1080, in-game Ultra, vsync off:
+#   dGPU ~132 FPS avg / 0.1% low ~15 (game's own FrameRateLimit=120)
+#   iGPU ~106 FPS avg / 0.1% low ~13
+# These are menu scenes, not gameplay benchmarks.
+# Exclusive fullscreen (FullscreenMode=0) renders a solid green screen on this
+# Intel iGPU under Wine's Wayland driver; the second pre_launch hook below
+# forces borderless windowed, which renders correctly on both GPUs.
+gpu                  = "discrete"
+vulkan_icd           = "auto"
+radv_perftest        = ""
+raytracing           = false
+gl_threaded          = true
+vsync                = "default"
+hdr                  = false
+shader_cache         = true
+shader_cache_size_gb = 12
+
+[graphics.gamescope]
+enabled = false
+
+[performance]
+gamemode          = true
+mangohud          = false
+fps_limit         = 60
+cpu_affinity      = ""
+scope_cpu_weight  = 0
+scope_io_weight   = 0
+scope_memory_high = ""
+
+[audio]
+driver        = "pipewire"
+quantum       = 1024
+rate          = 48000
+openal_driver = ""
+
+[input]
+sdl_gamecontrollerconfig = ""
+raw_input                = true
+
+[runner]
+auto_mount           = false                  # Loose files, no DwarFS image
+auto_unmount_on_exit = false
+mount_timeout_s      = 20.0
+use_systemd_scope    = true
+scope_slice          = "app-games.slice"
+inhibit_idle         = true
+inhibit_sleep        = true
+notifications        = true
+kill_grace_s         = 8.0
+enable_io_shim       = false
+shim_readonly_assets = false
+
+[sandbox]
+enabled = false
+
+[hooks]
+pre_mount    = []
+post_mount   = []
+# Self-heal GE-Proton standalone-Wine prefixes: its d3dcompiler_43/47 and
+# wined3d builtins import libvkd3d-*.dll, which wineboot never installs.
+# Missing them aborts the exe at load with status c0000135 (rc=53).
+#
+# Second hook forces borderless windowed (FullscreenMode=1). Exclusive
+# fullscreen renders solid green on the Intel iGPU under Wine's Wayland driver.
+# A [[config_patches]] entry cannot do this: the runner's INI patcher splits on
+# the first dot, and this file's section is [/Script/Engine.GameUserSettings].
+# Expects PIPESTATUS not needed; sed is idempotent and preserves CRLF.
+pre_launch   = [
+  'pfx="${WINEPREFIX:-$HOME/.local/share/wineprefixes/escape_the_backrooms}"; src=$(ls -d "$HOME"/.local/share/Steam/compatibilitytools.d/GE-Proton*/files/share/default_pfx/drive_c/windows 2>/dev/null | tail -n1); if [ -n "$src" ] && [ -d "$src" ]; then for a in system32 syswow64; do for d in libvkd3d-1.dll libvkd3d-shader-1.dll libvkd3d-utils-1.dll; do if [ ! -f "$pfx/drive_c/windows/$a/$d" ]; then cp "$src/$a/$d" "$pfx/drive_c/windows/$a/" && echo "master-runner: restored $a/$d"; fi; done; done; fi',
+  'for f in "${WINEPREFIX:-$HOME/.local/share/wineprefixes/escape_the_backrooms}"/drive_c/users/*/AppData/Local/EscapeTheBackrooms/Saved/Config/WindowsNoEditor/GameUserSettings.ini; do if [ -f "$f" ] && grep -qE "^FullscreenMode=0" "$f"; then sed -i "s/^FullscreenMode=0/FullscreenMode=1/" "$f" && echo "master-runner: forced borderless windowed"; fi; done',
+]
+post_launch  = []
+post_unmount = []
+

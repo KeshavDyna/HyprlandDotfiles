@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "target": "x86_64-unknown-linux-gnu",
+  "target_cpu": "native",
+  "cpu_signature": "a4c10c0b04989e3cb8b216eb411519ef111952a51b1350b9eaebbce50b77e298",
+  "source_sha256": "a254ef834ea7cf6f6d45b98fb648555c17c608cb377589aefcc5abfc154bd797",
+  "binary_sha256": "9b9ff147f09a51fd3512e581d91512f80b56b0be75198a8d7c6439bfcd7440a9"
+}

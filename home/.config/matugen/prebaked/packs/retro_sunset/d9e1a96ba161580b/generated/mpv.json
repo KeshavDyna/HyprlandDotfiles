@@ -1,0 +1,16 @@
+{
+  "foreground": "#ffa048",
+  "foreground_text": "#000000",
+  "background": "#092442",
+  "background_text": "#e2eaf3",
+  "window_border": "#143152",
+  "curtain": "#06182c",
+  "success": "#5ce3ff",
+  "error": "#ffb4ab",
+  "error_text": "#690005",
+  "match": "#ffa048",
+  "heatmap": "#f1bc91",
+  "chapter_openings": "#5ce3ff",
+  "chapter_endings": "#f1bc91",
+  "chapter_ads": "#ffb4ab"
+}

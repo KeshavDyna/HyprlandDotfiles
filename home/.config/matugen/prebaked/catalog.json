@@ -1,0 +1,215 @@
+{
+  "format_version": 2,
+  "presets": {
+    "toxic_lime": {
+      "input_fingerprint": "c1a6cd27fa337ecd",
+      "pack_path": "packs/toxic_lime/c1a6cd27fa337ecd",
+      "mode": "dark"
+    },
+    "chartreuse": {
+      "input_fingerprint": "16a0f752e7622b1a",
+      "pack_path": "packs/chartreuse/16a0f752e7622b1a",
+      "mode": "dark"
+    },
+    "acid_yellow": {
+      "input_fingerprint": "4a362b5970781379",
+      "pack_path": "packs/acid_yellow/4a362b5970781379",
+      "mode": "dark"
+    },
+    "solar_gold": {
+      "input_fingerprint": "d64447cd76c00be0",
+      "pack_path": "packs/solar_gold/d64447cd76c00be0",
+      "mode": "dark"
+    },
+    "laser_orange": {
+      "input_fingerprint": "d706062bc08c371b",
+      "pack_path": "packs/laser_orange/d706062bc08c371b",
+      "mode": "dark"
+    },
+    "blood_orange": {
+      "input_fingerprint": "ab6619078dc54669",
+      "pack_path": "packs/blood_orange/ab6619078dc54669",
+      "mode": "dark"
+    },
+    "hyper_red": {
+      "input_fingerprint": "bc3e3c5c284eebb5",
+      "pack_path": "packs/hyper_red/bc3e3c5c284eebb5",
+      "mode": "dark"
+    },
+    "arcade_red": {
+      "input_fingerprint": "4a9dbb1c806fbfec",
+      "pack_path": "packs/arcade_red/4a9dbb1c806fbfec",
+      "mode": "dark"
+    },
+    "neon_pink": {
+      "input_fingerprint": "912dbca6b150959e",
+      "pack_path": "packs/neon_pink/912dbca6b150959e",
+      "mode": "dark"
+    },
+    "hot_magenta": {
+      "input_fingerprint": "a4bbe5f93e11c194",
+      "pack_path": "packs/hot_magenta/a4bbe5f93e11c194",
+      "mode": "dark"
+    },
+    "plasma_fuchsia": {
+      "input_fingerprint": "c174e16631729533",
+      "pack_path": "packs/plasma_fuchsia/c174e16631729533",
+      "mode": "dark"
+    },
+    "electric_violet": {
+      "input_fingerprint": "b3f7ba8ec95455b7",
+      "pack_path": "packs/electric_violet/b3f7ba8ec95455b7",
+      "mode": "dark"
+    },
+    "electric_indigo": {
+      "input_fingerprint": "025b27aa295d4112",
+      "pack_path": "packs/electric_indigo/025b27aa295d4112",
+      "mode": "dark"
+    },
+    "ultraviolet": {
+      "input_fingerprint": "7703b87a899d2fe8",
+      "pack_path": "packs/ultraviolet/7703b87a899d2fe8",
+      "mode": "dark"
+    },
+    "electric_blue": {
+      "input_fingerprint": "960bee4d824c6bd1",
+      "pack_path": "packs/electric_blue/960bee4d824c6bd1",
+      "mode": "dark"
+    },
+    "cobalt_flash": {
+      "input_fingerprint": "8919df1ceb3c3548",
+      "pack_path": "packs/cobalt_flash/8919df1ceb3c3548",
+      "mode": "dark"
+    },
+    "electric_azure": {
+      "input_fingerprint": "aaa015d3e4fd0348",
+      "pack_path": "packs/electric_azure/aaa015d3e4fd0348",
+      "mode": "dark"
+    },
+    "vice_blue": {
+      "input_fingerprint": "c57b9af9a43d93d2",
+      "pack_path": "packs/vice_blue/c57b9af9a43d93d2",
+      "mode": "dark"
+    },
+    "cyber_cyan": {
+      "input_fingerprint": "8b9765b1587b782d",
+      "pack_path": "packs/cyber_cyan/8b9765b1587b782d",
+      "mode": "dark"
+    },
+    "neon_teal": {
+      "input_fingerprint": "0f827e8c722bf6bc",
+      "pack_path": "packs/neon_teal/0f827e8c722bf6bc",
+      "mode": "dark"
+    },
+    "spring_green": {
+      "input_fingerprint": "d5920c690d598e5c",
+      "pack_path": "packs/spring_green/d5920c690d598e5c",
+      "mode": "dark"
+    },
+    "jade_laser": {
+      "input_fingerprint": "1dd289c8f9cb9581",
+      "pack_path": "packs/jade_laser/1dd289c8f9cb9581",
+      "mode": "dark"
+    },
+    "radioactive": {
+      "input_fingerprint": "a51254d8472ed391",
+      "pack_path": "packs/radioactive/a51254d8472ed391",
+      "mode": "dark"
+    },
+    "miami_pink": {
+      "input_fingerprint": "95185cf1604c7b1f",
+      "pack_path": "packs/miami_pink/95185cf1604c7b1f",
+      "mode": "dark"
+    },
+    "electric_lavender": {
+      "input_fingerprint": "b58840f02392fe4e",
+      "pack_path": "packs/electric_lavender/b58840f02392fe4e",
+      "mode": "dark"
+    },
+    "retro_sunset": {
+      "input_fingerprint": "d9e1a96ba161580b",
+      "pack_path": "packs/retro_sunset/d9e1a96ba161580b",
+      "mode": "dark"
+    },
+    "osaka_jade": {
+      "input_fingerprint": "506b96a7ccf02fe8",
+      "pack_path": "packs/osaka_jade/506b96a7ccf02fe8",
+      "mode": "dark"
+    },
+    "espresso_roast": {
+      "input_fingerprint": "929f01fc5c29e709",
+      "pack_path": "packs/espresso_roast/929f01fc5c29e709",
+      "mode": "dark"
+    },
+    "arctic_freeze": {
+      "input_fingerprint": "6e793160b45c2332",
+      "pack_path": "packs/arctic_freeze/6e793160b45c2332",
+      "mode": "dark"
+    },
+    "crimson_velvet": {
+      "input_fingerprint": "69956407c1c5e41b",
+      "pack_path": "packs/crimson_velvet/69956407c1c5e41b",
+      "mode": "dark"
+    },
+    "vantablack": {
+      "input_fingerprint": "57c89f9aedf84eb8",
+      "pack_path": "packs/vantablack/57c89f9aedf84eb8",
+      "mode": "dark"
+    },
+    "pure_white": {
+      "input_fingerprint": "9b6fe2685e4640f4",
+      "pack_path": "packs/pure_white/9b6fe2685e4640f4",
+      "mode": "light"
+    },
+    "matte_black": {
+      "input_fingerprint": "e635f201e530742e",
+      "pack_path": "packs/matte_black/e635f201e530742e",
+      "mode": "dark"
+    },
+    "solitude": {
+      "input_fingerprint": "f537342e10c182d5",
+      "pack_path": "packs/solitude/f537342e10c182d5",
+      "mode": "dark"
+    },
+    "everforest": {
+      "input_fingerprint": "42a879cc20ee145c",
+      "pack_path": "packs/everforest/42a879cc20ee145c",
+      "mode": "dark"
+    },
+    "nord_frost": {
+      "input_fingerprint": "fd96ccfada89b98a",
+      "pack_path": "packs/nord_frost/fd96ccfada89b98a",
+      "mode": "dark"
+    },
+    "gruvbox_dark": {
+      "input_fingerprint": "d16882fae80003e0",
+      "pack_path": "packs/gruvbox_dark/d16882fae80003e0",
+      "mode": "dark"
+    },
+    "catppuccin_mocha": {
+      "input_fingerprint": "0fc49cd66a41c5f6",
+      "pack_path": "packs/catppuccin_mocha/0fc49cd66a41c5f6",
+      "mode": "dark"
+    },
+    "rose_pine": {
+      "input_fingerprint": "23d1679fd75e72f9",
+      "pack_path": "packs/rose_pine/23d1679fd75e72f9",
+      "mode": "dark"
+    },
+    "flexoki_light": {
+      "input_fingerprint": "7f59806347b9b569",
+      "pack_path": "packs/flexoki_light/7f59806347b9b569",
+      "mode": "light"
+    },
+    "tokyo_night": {
+      "input_fingerprint": "88080f4447ecbbcb",
+      "pack_path": "packs/tokyo_night/88080f4447ecbbcb",
+      "mode": "dark"
+    },
+    "kanagawa": {
+      "input_fingerprint": "a1b7c3b22fddc52f",
+      "pack_path": "packs/kanagawa/a1b7c3b22fddc52f",
+      "mode": "dark"
+    }
+  }
+}

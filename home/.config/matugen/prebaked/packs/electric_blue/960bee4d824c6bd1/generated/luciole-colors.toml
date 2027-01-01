@@ -1,0 +1,107 @@
+# Automatic
+[colors]
+primary = "#0000ff"
+on_primary = "#ffffff"
+primary_container = "#0000ff"
+on_primary_container = "#ffffff"
+
+secondary = "#bec2ff"
+on_secondary = "#191f89"
+secondary_container = "#363ca2"
+on_secondary_container = "#e2e1ff"
+
+tertiary = "#ffb4a9"
+on_tertiary = "#690001"
+tertiary_container = "#9d0002"
+on_tertiary_container = "#ffe2de"
+
+error = "#ffb4ab"
+on_error = "#690005"
+error_container = "#93000a"
+on_error_container = "#ffdad6"
+
+surface = "#00003f"
+surface_container_low = "#00003a"
+surface_container = "#00004a"
+surface_container_high = "#000054"
+surface_container_highest = "#00005e"
+on_surface = "#e2e2f3"
+on_surface_variant = "#bdbddb"
+
+outline_variant = "#141452"
+hover = "#ffb4a9"
+on_hover = "#690001"
+shadow = "#000000"
+scrim = "#000000"
+
+# Dark
+[dark]
+primary = "#0000ff"
+on_primary = "#ffffff"
+primary_container = "#0000ff"
+on_primary_container = "#ffffff"
+
+secondary = "#bec2ff"
+on_secondary = "#191f89"
+secondary_container = "#363ca2"
+on_secondary_container = "#e2e1ff"
+
+tertiary = "#ffb4a9"
+on_tertiary = "#690001"
+tertiary_container = "#9d0002"
+on_tertiary_container = "#ffe2de"
+
+error = "#ffb4ab"
+on_error = "#690005"
+error_container = "#93000a"
+on_error_container = "#ffdad6"
+
+surface = "#00003f"
+surface_container_low = "#00003a"
+surface_container = "#00004a"
+surface_container_high = "#000054"
+surface_container_highest = "#00005e"
+on_surface = "#e2e2f3"
+on_surface_variant = "#bdbddb"
+
+outline_variant = "#141452"
+hover = "#ffb4a9"
+on_hover = "#690001"
+shadow = "#000000"
+scrim = "#000000"
+
+# Light
+[light]
+primary = "#0000ff"
+on_primary = "#ffffff"
+primary_container = "#0000ff"
+on_primary_container = "#ffffff"
+
+secondary = "#4c53b8"
+on_secondary = "#ffffff"
+secondary_container = "#8d94fe"
+on_secondary_container = "#00004c"
+
+tertiary = "#720001"
+on_tertiary = "#ffffff"
+tertiary_container = "#9d0002"
+on_tertiary_container = "#ffe2de"
+
+error = "#ba1a1a"
+on_error = "#ffffff"
+error_container = "#ffdad6"
+on_error_container = "#410002"
+
+surface = "#00003f"
+surface_container_low = "#00003a"
+surface_container = "#00004a"
+surface_container_high = "#000054"
+surface_container_highest = "#00005e"
+on_surface = "#e2e2f3"
+on_surface_variant = "#bdbddb"
+
+outline_variant = "#141452"
+hover = "#720001"
+on_hover = "#ffffff"
+shadow = "#000000"
+scrim = "#000000"

@@ -1,0 +1,7 @@
+# Launch Dusky Monitor; argument parsing and terminal handling live in the app.
+res_mon() {
+    emulate -L zsh
+    command python3 "$HOME/user_scripts/performance/dusky_monitor/dusky_monitor.py" "$@"
+}
+
+alias r='res_mon'

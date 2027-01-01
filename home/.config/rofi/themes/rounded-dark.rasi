@@ -1,0 +1,79 @@
+* {
+    bg:          #141418;
+    surface:     #202026;
+    selected:    #30303a;
+    fg:          #e6e6ed;
+    muted:       #888891;
+    outline:     #383842;
+
+    background-color: transparent;
+    text-color: @fg;
+    font: "Sans 12";
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 600px;
+    border: 1px;
+    border-color: @outline;
+    border-radius: 24px;
+    background-color: @bg;
+    padding: 18px;
+}
+
+mainbox {
+    spacing: 14px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @surface;
+    border-radius: 14px;
+    padding: 15px;
+    children: [ entry ];
+}
+
+entry {
+    placeholder: "Search applications...";
+    placeholder-color: @muted;
+    text-color: @fg;
+}
+
+listview {
+    columns: 1;
+    lines: 7;
+    spacing: 6px;
+    scrollbar: false;
+    fixed-height: true;
+    border: 0px;
+}
+
+element {
+    padding: 12px;
+    spacing: 12px;
+    border-radius: 12px;
+    children: [ element-icon, element-text ];
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @selected;
+    text-color: @fg;
+}
+
+element-icon {
+    size: 28px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}

@@ -1,0 +1,45 @@
+# ==============================================================================
+# Ugly Profile
+# ==============================================================================
+
+extends = "base_wine_dxvk"
+
+[meta]
+id = "ugly"
+name = "Ugly"
+version = "1.0"
+icon = "applications-games"
+developer = "Team Ugly"
+genre = "Puzzle / Platformer"
+description = "Dark fairy-tale puzzle platformer - explore a twisted mirror world of a tormented prince's psyche."
+
+[paths]
+game_dir = "/mnt/media/games/unknown_quality/Ugly-jc141"
+dwarfs_image = "files/game-root.dwarfs"
+dwarfs_mount = "files/.game-root-mnt"
+overlay_dir = "files/game-root"
+overlay_storage = "files/overlay-storage"
+overlay_work = "files/.game-root-work"
+executable = "Ugly.exe"
+arguments = []
+
+[runtime]
+type = "wine"
+
+[runtime.wine]
+prefix_dir = "files/wine-prefix-ew"
+arch = "win64"
+sync_mode = "auto"
+dxvk = true
+vkd3d = true
+
+[graphics]
+gpu = "auto"
+
+[graphics.gamescope]
+enabled = false
+
+[performance]
+gamemode = true
+mangohud = false
+fps_limit = 60

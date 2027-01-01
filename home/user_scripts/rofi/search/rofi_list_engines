@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# Rofi Web Search Script (Bash)
+
+# Dependencies
+REQUIRED=(surfraw rofi xdg-open)
+for cmd in "${REQUIRED[@]}"; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+        echo "Required dependency '$cmd' missing. Install with: sudo pacman -S $cmd"
+        exit 1
+    fi
+done
+
+# Browser setup
+if command -v firefox >/dev/null 2>&1; then
+    export BROWSER=${BROWSER:-firefox}
+else
+    export BROWSER=xdg-open
+fi
+
+# Config file for custom searches
+SEARCH_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/surfraw/custom_searches.conf"
+
+# Prevent surfraw from loading user elvi directory
+export SURFRAW_elvi_path="/usr/lib/surfraw"
+
+# Kill existing rofi menus
+pkill -x rofi 2>/dev/null || true
+
+# ----------------------------
+# Custom URLs
+# ----------------------------
+declare -A CUSTOM_URLS
+declare -A CUSTOM_DESCRIPTIONS
+
+# Load from config
+if [[ -f "$SEARCH_CONFIG" ]]; then
+    while IFS='|' read -r prefix url description; do
+        [[ -z "$prefix" || "$prefix" == \#* ]] && continue
+        CUSTOM_URLS["$prefix"]="$url"
+        CUSTOM_DESCRIPTIONS["$prefix"]="$description"
+    done < "$SEARCH_CONFIG"
+fi
+
+# Built-in examples
+CUSTOM_URLS["f"]="https://www.flipkart.com/search?q={query}"
+CUSTOM_DESCRIPTIONS["f"]="Flipkart"
+
+CUSTOM_URLS["m"]="https://www.myntra.com/search?q={query}"
+CUSTOM_DESCRIPTIONS["m"]="Myntra"
+
+CUSTOM_URLS["a"]="https://www.amazon.in/s?k={query}"
+CUSTOM_DESCRIPTIONS["a"]="Amazon.in"
+
+# ----------------------------
+# Build menu
+# ----------------------------
+MENU_ITEMS=()
+
+# Surfraw engines (only system defaults, skip user directory)
+if command -v sr >/dev/null 2>&1; then
+    while IFS= read -r engine; do
+        [[ -n "$engine" ]] && MENU_ITEMS+=("$engine")
+    done < <(sr -elvi | awk 'NF {print $1}')
+fi
+
+# Custom URLs
+for key in "${!CUSTOM_URLS[@]}"; do
+    desc="${CUSTOM_DESCRIPTIONS[$key]}"
+    MENU_ITEMS+=("$desc ($key)")
+done
+
+# ----------------------------
+# Show menu
+# ----------------------------
+CHOICE=$(printf '%s\n' "${MENU_ITEMS[@]}" | sort -u | rofi -dmenu -i -no-show-icons -no-custom -p "Choose Search Engine:")
+[[ -z "$CHOICE" ]] && exit 0
+
+# ----------------------------
+# Determine engine type
+# ----------------------------
+# If exact match in Surfraw engines -> use sr
+if sr -elvi | awk 'NF {print $1}' | grep -qxF "$CHOICE"; then
+    ENGINE="$CHOICE"
+    TYPE="surfraw"
+else
+    # Extract prefix from trailing "(key)" safely even if description contains parentheses
+    PREFIX="${CHOICE##*\(}"
+    PREFIX="${PREFIX%\)}"
+    [[ -n "$PREFIX" && -n "${CUSTOM_URLS[$PREFIX]:-}" ]] || exit 1
+    TYPE="custom"
+fi
+
+# ----------------------------
+# Get query
+# ----------------------------
+QUERY=$(rofi -dmenu -no-show-icons -p "Search query:" \
+    -theme-str 'mainbox { children: [ inputbar ]; }' </dev/null)
+[[ -z "$QUERY" ]] && exit 0
+
+# ----------------------------
+# Execute search
+# ----------------------------
+if [[ "$TYPE" == "surfraw" ]]; then
+    sr "$ENGINE" "$QUERY"
+else
+    URL_TEMPLATE="${CUSTOM_URLS[$PREFIX]}"
+    ENCODED_QUERY="${QUERY// /+}"
+    FINAL_URL="${URL_TEMPLATE//\{query\}/"$ENCODED_QUERY"}"
+    xdg-open "$FINAL_URL"
+fi

@@ -1,0 +1,182 @@
+/* Matugen colors for adw-gtk3. Geometry belongs to the base theme. */
+@define-color accent_color #38bdf8;
+@define-color accent_fg_color #000000;
+@define-color accent_bg_color #38bdf8;
+@define-color accent_hover_color #38bdf8;
+@define-color accent_active_color #38bdf8;
+@define-color window_bg_color #0c1a22;
+@define-color window_fg_color #e2edf3;
+@define-color window_border_color #1b3a4b;
+@define-color window_outline_color #1b3a4b;
+@define-color view_bg_color #0c1a22;
+@define-color view_fg_color #e2edf3;
+@define-color view_border_color #1b3a4b;
+@define-color headerbar_bg_color #0c1a22;
+@define-color headerbar_fg_color #e2edf3;
+@define-color headerbar_border_color #1b3a4b;
+@define-color headerbar_backdrop_color #0c1a22;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.45);
+@define-color headerbar_darker_shade_color rgba(0, 0, 0, 0.65);
+@define-color headerbar_light_shade_color rgba(255, 255, 255, 0.05);
+@define-color card_bg_color #09141a;
+@define-color card_fg_color #e2edf3;
+@define-color card_border_color #1b3a4b;
+@define-color card_shade_color rgba(0, 0, 0, 0.35);
+@define-color dialog_bg_color #09141a;
+@define-color dialog_fg_color #e2edf3;
+@define-color popover_bg_color #09141a;
+@define-color popover_fg_color #e2edf3;
+@define-color popover_shade_color rgba(0, 0, 0, 0.45);
+@define-color shade_color rgba(0, 0, 0, 0.35);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);
+@define-color sidebar_bg_color #0c1a22;
+@define-color sidebar_fg_color #e2edf3;
+@define-color sidebar_border_color #1b3a4b;
+@define-color sidebar_backdrop_color #0c1a22;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.25);
+@define-color secondary_sidebar_bg_color #0c1a22;
+@define-color secondary_sidebar_fg_color #e2edf3;
+@define-color secondary_sidebar_backdrop_color #0c1a22;
+@define-color secondary_sidebar_border_color #1b3a4b;
+@define-color secondary_sidebar_shade_color rgba(0, 0, 0, 0.25);
+@define-color thumbnail_bg_color #0c1a22;
+@define-color thumbnail_fg_color #e2edf3;
+@define-color destructive_bg_color #ffb4ab;
+@define-color destructive_fg_color #690005;
+@define-color destructive_color #ffb4ab;
+@define-color destructive_hover_color #93000a;
+@define-color destructive_active_color #ffdad6;
+@define-color success_bg_color #ffc176;
+@define-color success_fg_color #472a00;
+@define-color success_color #ffc176;
+@define-color success_hover_color #ffb960;
+@define-color success_active_color #ffddb8;
+@define-color warning_bg_color #a4cce6;
+@define-color warning_fg_color #023449;
+@define-color warning_color #a4cce6;
+@define-color warning_hover_color #a4cce6;
+@define-color warning_active_color #c4e7ff;
+@define-color error_bg_color #ffb4ab;
+@define-color error_fg_color #690005;
+@define-color error_color #ffb4ab;
+@define-color link_color #38bdf8;
+@define-color link_visited_color #a4cce6;
+@define-color blue_1 #38bdf8;
+@define-color blue_2 #38bdf8;
+@define-color blue_3 #38bdf8;
+@define-color blue_4 #38bdf8;
+@define-color blue_5 #000000;
+@define-color green_1 #f1a02b;
+@define-color green_2 #ffc176;
+@define-color green_3 #ffb960;
+@define-color green_4 #ffddb8;
+@define-color green_5 #472a00;
+@define-color yellow_1 #214b61;
+@define-color yellow_2 #a4cce6;
+@define-color yellow_3 #a4cce6;
+@define-color yellow_4 #c4e7ff;
+@define-color yellow_5 #023449;
+@define-color orange_1 #214b61;
+@define-color orange_2 #a4cce6;
+@define-color orange_3 #a4cce6;
+@define-color orange_4 #c4e7ff;
+@define-color orange_5 #023449;
+@define-color red_1 #93000a;
+@define-color red_2 #ffb4ab;
+@define-color red_3 #ffb4ab;
+@define-color red_4 #ffdad6;
+@define-color red_5 #690005;
+@define-color purple_1 #f1a02b;
+@define-color purple_2 #ffc176;
+@define-color purple_3 #ffb960;
+@define-color purple_4 #ffddb8;
+@define-color purple_5 #472a00;
+@define-color brown_1 #152e3c;
+@define-color brown_2 #a4cce6;
+@define-color brown_3 #a4cce6;
+@define-color brown_4 #c4e7ff;
+@define-color brown_5 #023449;
+@define-color dark_1 #0c1a22;
+@define-color dark_2 #0f202a;
+@define-color dark_3 #132835;
+@define-color dark_4 #152e3c;
+@define-color dark_5 #183444;
+@define-color light_1 #1c3d4f;
+@define-color light_2 #1b3a4b;
+@define-color light_3 #24688f;
+@define-color light_4 #bdd0db;
+@define-color light_5 #e2edf3;
+@define-color theme_fg_color @window_fg_color;
+@define-color theme_text_color @view_fg_color;
+@define-color theme_bg_color @window_bg_color;
+@define-color theme_base_color @view_bg_color;
+@define-color theme_selected_bg_color #38bdf8;
+@define-color theme_selected_fg_color #000000;
+@define-color insensitive_bg_color #0c1a22;
+@define-color insensitive_fg_color alpha(@window_fg_color, 0.45);
+@define-color insensitive_base_color @view_bg_color;
+@define-color theme_unfocused_fg_color alpha(@window_fg_color, 0.7);
+@define-color theme_unfocused_text_color alpha(@view_fg_color, 0.7);
+@define-color theme_unfocused_bg_color @window_bg_color;
+@define-color theme_unfocused_base_color @view_bg_color;
+@define-color theme_unfocused_selected_bg_color #183444;
+@define-color theme_unfocused_selected_fg_color @window_fg_color;
+@define-color unfocused_insensitive_color alpha(@window_fg_color, 0.3);
+@define-color borders #1b3a4b;
+@define-color unfocused_borders #1b3a4b;
+@define-color wm_title @window_fg_color;
+@define-color wm_unfocused_title alpha(@window_fg_color, 0.5);
+@define-color wm_bg_a @window_bg_color;
+@define-color wm_bg_b @window_bg_color;
+@define-color wm_shadow rgba(0, 0, 0, 0.5);
+@define-color content_view_bg @view_bg_color;
+@define-color text_view_bg @view_bg_color;
+@define-color drop_target_color @accent_color;
+@define-color panel_bg_color #152e3c;
+@define-color panel_fg_color #e2edf3;
+
+/* Solid accent buttons need the paired foreground; flat/disabled buttons
+ * retain the base theme's separate state colors. */
+button.suggested-action:not(.flat):not(:disabled),
+button.suggested-action:not(.flat):not(:disabled) label,
+button.suggested-action:not(.flat):not(:disabled) image {
+  color: @accent_fg_color;
+}
+
+/* Thunar paints solid named selection colors itself. adw-gtk3's normal view
+ * foreground is intended for translucent selections, so pair these explicitly. */
+.thunar .standard-view .view:selected {
+  color: @theme_selected_fg_color;
+}
+.thunar .standard-view .view:selected:backdrop {
+  color: @theme_unfocused_selected_fg_color;
+}
+
+/* Legacy custom-drawn widgets (including Disks' volume grid) use the generic
+ * widget node and draw a solid selection separately from their text/icons. */
+widget:selected:not(.view) {
+  color: @theme_selected_fg_color;
+}
+widget:selected:not(.view):backdrop {
+  color: @theme_unfocused_selected_fg_color;
+}
+
+/* These base-theme selections also use an opaque accent background. */
+.content-view .tile:selected,
+.content-view .tile:active,
+.content-view .tile:selected label,
+.content-view .tile:active label,
+.content-view .tile:selected image,
+.content-view .tile:active image,
+.terminal selection,
+.terminal text selection {
+  color: @accent_fg_color;
+}
+
+textview border,
+sourceview gutter {
+  background-color: @view_bg_color;
+  color: #24688f;
+}
+
+/* dusky-palette-complete */
