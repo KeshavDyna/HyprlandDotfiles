@@ -1,0 +1,103 @@
+#!/bin/bash
+# dusky-run -- launch a command inside a transient, oomd-classified user scope.
+# Managed by 211_systemd_oomd_zram.py -- local edits are overwritten.
+#
+# Why this exists: a process launched directly from a Hyprland exec keybind
+# inherits the compositor's session-N.scope, which is a *system* scope owned by
+# PID 1. It is therefore invisible to app.slice's OOMRules and cannot be
+# protected by dusky-oom-shield. dusky-run reparents it into app.slice (or
+# background.slice / session.slice) so the whole OOM policy applies to it.
+#
+# Env:
+#   DUSKY_GRACE_SEC   seconds of ManagedOOMPreference=avoid after launch
+#                     (default 0; 0 disables the grace period entirely)
+set -euo pipefail
+
+usage() {
+  cat >&2 <<'EOF'
+usage: dusky-run [--session|--background] [--] <cmd> [args...]
+
+  (default)      app.slice        oom_score_adj=200  preference=none
+  --session      session.slice    oom_score_adj=100  preference=avoid
+  --background   background.slice oom_score_adj=300  preference=none
+
+env: DUSKY_GRACE_SEC=<int>   avoid-window in seconds (default 0, 0 = off)
+EOF
+  exit 1
+}
+
+[[ $# -gt 0 ]] || usage
+
+slice="app.slice"
+score=200
+preference="none"
+
+case "${1-}" in
+  --session)    slice="session.slice"; score=100; preference="avoid"; shift ;;
+  --background) slice="background.slice"; score=300; preference="none"; shift ;;
+  -h|--help)    usage ;;
+esac
+[[ "${1-}" == "--" ]] && shift
+[[ $# -gt 0 ]] || usage
+
+# If launched command is a desktop panel/daemon, place in session.slice
+raw_name="${1##*/}"
+case "$raw_name" in
+  waybar|mako|swaync|hypridle|hyprpaper|awww-daemon|wpaperd|hyprpolkitagent)
+    slice="session.slice"
+    score=100
+    preference="avoid"
+    ;;
+esac
+
+grace_sec="${DUSKY_GRACE_SEC:-0}"
+[[ "$grace_sec" =~ ^[0-9]+$ ]] || grace_sec=0
+if [[ "$slice" == "app.slice" && "$grace_sec" -gt 0 ]]; then
+  preference="avoid"
+fi
+
+if ! command -v -- "$1" >/dev/null 2>&1 && [[ ! -x "$1" ]]; then
+  echo "dusky-run: command not found: $1" >&2
+  exit 127
+fi
+
+# oom_score_adj is only ever RAISED here (user units default to 100 via
+# DefaultOOMScoreAdjust), so this never needs CAP_SYS_RESOURCE. A failure is
+# non-fatal: the cgroup-level oomd policy is the primary mechanism, the kernel
+# score is only the backstop ordering.
+if ! printf '%d\n' "$score" > /proc/self/oom_score_adj 2>/dev/null; then
+  echo "dusky-run: warning: cannot set oom_score_adj to $score" >&2
+fi
+
+app_name="$(printf '%s' "$raw_name" | tr -cd 'a-zA-Z0-9_.-')"
+app_name="${app_name:-app}"
+app_name="${app_name:0:64}"
+unit="app-${app_name}-$$-${RANDOM}${RANDOM}"
+
+# Grace period: if explicitly requested via DUSKY_GRACE_SEC for an app.slice
+# application, ensure user.oomd_avoid is removed from the cgroup upon expiry.
+if [[ "$preference" == "avoid" && "$grace_sec" -gt 0 && "$slice" == "app.slice" ]]; then
+  # shellcheck disable=SC2016 # Variables belong to the detached helper shell.
+  setsid --fork bash -c '
+    sleep "$1"
+    unit="$2.scope"
+    systemctl --user -q is-active "$unit" 2>/dev/null || exit 0
+    systemctl --user set-property "$unit" ManagedOOMPreference=none >/dev/null 2>&1 || true
+    cgroup="/sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/app.slice/$unit"
+    if [[ -d "$cgroup" ]]; then
+      if ! getfattr -n user.dusky_shield "$cgroup" >/dev/null 2>&1; then
+        setfattr -x user.oomd_avoid "$cgroup" 2>/dev/null || true
+      fi
+    fi
+  ' _ "$grace_sec" "$unit" </dev/null >/dev/null 2>&1 &
+  disown || true
+fi
+
+# --collect is mandatory: a scope whose only process was SIGKILLed by oomd would
+# otherwise linger in "failed" state and its empty cgroup keeps showing up in
+# the candidate ranking.
+exec systemd-run --user --scope --slice="$slice" --unit="$unit" --collect --quiet --expand-environment=no \
+  --property=OOMPolicy=continue \
+  --property=ManagedOOMPreference="$preference" \
+  --property=MemoryAccounting=yes \
+  -- "$@"
